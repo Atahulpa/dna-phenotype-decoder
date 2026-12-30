@@ -1,0 +1,1624 @@
+{
+  "rs12913832": {
+    "gene": "HERC2",
+    "traits": [
+      "eye",
+      "hair",
+      "skin"
+    ],
+    "effect_allele": "G",
+    "other_allele": "A",
+    "confidence": "A",
+    "note": "R\u00e9gulateur d'OCA2. Marqueur dominant de la couleur des yeux : explique \u00e0 lui seul ~75 % de la variance bleu/marron en Europe. G/G \u2192 yeux clairs, A/A \u2192 yeux fonc\u00e9s.",
+    "location": {
+      "chrom": "15",
+      "pos38": 28120472,
+      "alleles": "A/C/G",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0
+  },
+  "rs1800407": {
+    "gene": "OCA2",
+    "traits": [
+      "eye"
+    ],
+    "effect_allele": "T",
+    "other_allele": "C",
+    "confidence": "B",
+    "note": "OCA2 p.Arg419Gln. D\u00e9place les yeux bleus vers le vert/noisette.",
+    "location": {
+      "chrom": "15",
+      "pos38": 27985172,
+      "alleles": "C/T",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0
+  },
+  "rs12896399": {
+    "gene": "SLC24A4",
+    "traits": [
+      "eye",
+      "hair"
+    ],
+    "effect_allele": "T",
+    "other_allele": "G",
+    "confidence": "B",
+    "note": "All\u00e8le T associ\u00e9 aux yeux et cheveux plus clairs.",
+    "location": {
+      "chrom": "14",
+      "pos38": 92307319,
+      "alleles": "G/A/T",
+      "strand": 1
+    },
+    "maf": 0.261381,
+    "call_rate_1000g": 1.0
+  },
+  "rs16891982": {
+    "gene": "SLC45A2",
+    "traits": [
+      "eye",
+      "hair",
+      "skin"
+    ],
+    "effect_allele": "G",
+    "other_allele": "C",
+    "confidence": "A",
+    "note": "p.Leu374Phe. All\u00e8le G (=Phe374) = d\u00e9pigmentation, quasi fix\u00e9 en Europe, rare ailleurs. Effet fort sur la peau. SNP palindromique : orientation tranch\u00e9e par la fr\u00e9quence EUR.",
+    "location": {
+      "chrom": "5",
+      "pos38": 33951588,
+      "alleles": "C/A/G",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0,
+    "eur_freq_observed": 0.9384,
+    "eur_freq_expected": 0.94
+  },
+  "rs1393350": {
+    "gene": "TYR",
+    "traits": [
+      "eye",
+      "hair",
+      "skin"
+    ],
+    "effect_allele": "A",
+    "other_allele": "G",
+    "confidence": "C",
+    "note": "Tyrosinase, enzyme limitante de la synth\u00e8se de m\u00e9lanine.",
+    "location": {
+      "chrom": "11",
+      "pos38": 89277878,
+      "alleles": "G/A",
+      "strand": 1
+    },
+    "maf": 0.0796703,
+    "call_rate_1000g": 1.0
+  },
+  "rs12203592": {
+    "gene": "IRF4",
+    "traits": [
+      "eye",
+      "hair",
+      "skin",
+      "freckles"
+    ],
+    "effect_allele": "T",
+    "other_allele": "C",
+    "confidence": "B",
+    "note": "All\u00e8le T : cheveux plus clairs, taches de rousseur, sensibilit\u00e9 solaire.",
+    "location": {
+      "chrom": "6",
+      "pos38": 396321,
+      "alleles": "C/G/T",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0
+  },
+  "rs1426654": {
+    "gene": "SLC24A5",
+    "traits": [
+      "skin"
+    ],
+    "effect_allele": "A",
+    "other_allele": "G",
+    "confidence": "A",
+    "note": "p.Ala111Thr. L'un des plus forts signaux de s\u00e9lection du g\u00e9nome humain : explique 25-40 % de la diff\u00e9rence de pigmentation Europe/Afrique. A = peau claire, ~100 % en Europe.",
+    "location": {
+      "chrom": "15",
+      "pos38": 48134287,
+      "alleles": "A/G/T",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0
+  },
+  "rs1042602": {
+    "gene": "TYR",
+    "traits": [
+      "skin",
+      "hair",
+      "freckles"
+    ],
+    "effect_allele": "A",
+    "other_allele": "C",
+    "confidence": "B",
+    "note": "p.Ser192Tyr. All\u00e8le A associ\u00e9 \u00e0 la peau claire et aux \u00e9ph\u00e9lides.",
+    "location": {
+      "chrom": "11",
+      "pos38": 89178528,
+      "alleles": "C/A",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0
+  },
+  "rs2402130": {
+    "gene": "SLC24A4",
+    "traits": [
+      "hair"
+    ],
+    "effect_allele": "G",
+    "other_allele": "A",
+    "confidence": "C",
+    "note": "",
+    "location": {
+      "chrom": "14",
+      "pos38": 92334859,
+      "alleles": "G/A/C/T",
+      "strand": 1
+    },
+    "maf": 0.270408,
+    "call_rate_1000g": 1.0
+  },
+  "rs12821256": {
+    "gene": "KITLG",
+    "traits": [
+      "hair"
+    ],
+    "effect_allele": "C",
+    "other_allele": "T",
+    "confidence": "B",
+    "note": "All\u00e8le C fortement associ\u00e9 aux cheveux blonds en Europe du Nord.",
+    "location": {
+      "chrom": "12",
+      "pos38": 88934558,
+      "alleles": "T/A/C/G",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0
+  },
+  "rs4959270": {
+    "gene": "EXOC2",
+    "traits": [
+      "hair"
+    ],
+    "effect_allele": "A",
+    "other_allele": "C",
+    "confidence": "C",
+    "note": "",
+    "location": {
+      "chrom": "6",
+      "pos38": 457748,
+      "alleles": "C/A/G/T",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0
+  },
+  "rs683": {
+    "gene": "TYRP1",
+    "traits": [
+      "hair"
+    ],
+    "effect_allele": "C",
+    "other_allele": "A",
+    "confidence": "C",
+    "note": "",
+    "location": {
+      "chrom": "9",
+      "pos38": 12709305,
+      "alleles": "C/A",
+      "strand": 1
+    },
+    "maf": 0.252159,
+    "call_rate_1000g": 1.0
+  },
+  "rs2378249": {
+    "gene": "ASIP/PIGU",
+    "traits": [
+      "hair",
+      "skin"
+    ],
+    "effect_allele": "G",
+    "other_allele": "A",
+    "confidence": "C",
+    "note": "",
+    "location": {
+      "chrom": "20",
+      "pos38": 34630286,
+      "alleles": "G/A/C",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0
+  },
+  "rs6119471": {
+    "gene": "ASIP",
+    "traits": [
+      "skin"
+    ],
+    "effect_allele": "G",
+    "other_allele": "C",
+    "confidence": "B",
+    "note": "All\u00e8le G associ\u00e9 \u00e0 une peau nettement plus fonc\u00e9e ; quasi sp\u00e9cifique de l'Afrique subsaharienne.",
+    "location": {
+      "chrom": "20",
+      "pos38": 34197406,
+      "alleles": "C/A/G",
+      "strand": 1
+    },
+    "maf": 0.190934,
+    "call_rate_1000g": 1.0,
+    "eur_freq_observed": 0.001,
+    "eur_freq_expected": 0.001
+  },
+  "rs1545397": {
+    "gene": "OCA2",
+    "traits": [
+      "skin"
+    ],
+    "effect_allele": "A",
+    "other_allele": "T",
+    "confidence": "C",
+    "note": "",
+    "location": {
+      "chrom": "15",
+      "pos38": 27942626,
+      "alleles": "A/T",
+      "strand": 1
+    },
+    "maf": 0.261774,
+    "call_rate_1000g": 1.0
+  },
+  "rs10756819": {
+    "gene": "BNC2",
+    "traits": [
+      "skin",
+      "freckles"
+    ],
+    "effect_allele": "A",
+    "other_allele": "G",
+    "confidence": "C",
+    "note": "",
+    "location": {
+      "chrom": "9",
+      "pos38": 16858086,
+      "alleles": "G/A/C/T",
+      "strand": 1
+    },
+    "maf": 0.455848,
+    "call_rate_1000g": 1.0
+  },
+  "rs28777": {
+    "gene": "SLC45A2",
+    "traits": [
+      "hair",
+      "skin"
+    ],
+    "effect_allele": "A",
+    "other_allele": "C",
+    "confidence": "B",
+    "note": "",
+    "location": {
+      "chrom": "5",
+      "pos38": 33958854,
+      "alleles": "C/A/G",
+      "strand": 1
+    },
+    "maf": 0.382457,
+    "call_rate_1000g": 1.0
+  },
+  "rs2814778": {
+    "gene": "ACKR1/DARC",
+    "traits": [
+      "ancestry"
+    ],
+    "effect_allele": "C",
+    "other_allele": "T",
+    "confidence": "A",
+    "note": "Duffy-null. Quasi fix\u00e9 en Afrique subsaharienne, absent ailleurs : marqueur d'ascendance tr\u00e8s informatif.",
+    "location": {
+      "chrom": "1",
+      "pos38": 159204893,
+      "alleles": "T/C",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0
+  },
+  "rs1800414": {
+    "gene": "OCA2",
+    "traits": [
+      "skin"
+    ],
+    "effect_allele": "G",
+    "other_allele": "A",
+    "confidence": "A",
+    "note": "p.His615Arg \u2014 all\u00e8le de peau claire quasi sp\u00e9cifique de l'Asie de l'Est (~60 % en Chine/Japon, absent en Europe et en Afrique). Marqueur cl\u00e9 de la d\u00e9pigmentation convergente est-asiatique.",
+    "location": {
+      "chrom": "15",
+      "pos38": 27951891,
+      "alleles": "T/A/C",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0
+  },
+  "rs17128291": {
+    "gene": "SLC24A4",
+    "traits": [
+      "skin"
+    ],
+    "effect_allele": "G",
+    "other_allele": "A",
+    "confidence": "B",
+    "note": "",
+    "location": {
+      "chrom": "14",
+      "pos38": 92416482,
+      "alleles": "A/G",
+      "strand": 1
+    },
+    "maf": 0.0853611,
+    "call_rate_1000g": 1.0
+  },
+  "rs6059655": {
+    "gene": "RALY/ASIP",
+    "traits": [
+      "skin",
+      "hair"
+    ],
+    "effect_allele": "A",
+    "other_allele": "G",
+    "confidence": "B",
+    "note": "",
+    "location": {
+      "chrom": "20",
+      "pos38": 34077942,
+      "alleles": "A/G",
+      "strand": 1
+    },
+    "maf": 0.0125589,
+    "call_rate_1000g": 1.0
+  },
+  "rs12441727": {
+    "gene": "SLC24A5",
+    "traits": [
+      "skin"
+    ],
+    "effect_allele": "A",
+    "other_allele": "G",
+    "confidence": "B",
+    "note": "",
+    "location": {
+      "chrom": "15",
+      "pos38": 28026629,
+      "alleles": "G/A/C",
+      "strand": 1
+    },
+    "maf": 0.139717,
+    "call_rate_1000g": 1.0
+  },
+  "rs1126809": {
+    "gene": "TYR",
+    "traits": [
+      "skin",
+      "freckles"
+    ],
+    "effect_allele": "A",
+    "other_allele": "G",
+    "confidence": "B",
+    "note": "p.Arg402Gln \u2014 hypomorphe thermosensible de la tyrosinase, polymorphe en Europe.",
+    "location": {
+      "chrom": "11",
+      "pos38": 89284793,
+      "alleles": "G/A",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0
+  },
+  "rs1129038": {
+    "gene": "HERC2",
+    "traits": [
+      "eye",
+      "skin"
+    ],
+    "effect_allele": "C",
+    "other_allele": "T",
+    "confidence": "B",
+    "note": "En d\u00e9s\u00e9quilibre de liaison quasi complet avec rs12913832.",
+    "location": {
+      "chrom": "15",
+      "pos38": 28111713,
+      "alleles": "C/T",
+      "strand": 1
+    },
+    "maf": 0.179945,
+    "call_rate_1000g": 1.0
+  },
+  "rs1667394": {
+    "gene": "HERC2",
+    "traits": [
+      "hair",
+      "skin"
+    ],
+    "effect_allele": "T",
+    "other_allele": "C",
+    "confidence": "B",
+    "note": "",
+    "location": {
+      "chrom": "15",
+      "pos38": 28285036,
+      "alleles": "C/A/T",
+      "strand": 1
+    },
+    "maf": 0.381868,
+    "call_rate_1000g": 1.0
+  },
+  "rs1470608": {
+    "gene": "OCA2",
+    "traits": [
+      "skin"
+    ],
+    "effect_allele": "T",
+    "other_allele": "G",
+    "confidence": "C",
+    "note": "",
+    "location": {
+      "chrom": "15",
+      "pos38": 28042975,
+      "alleles": "G/A/C/T",
+      "strand": 1
+    },
+    "maf": 0.412088,
+    "call_rate_1000g": 1.0
+  },
+  "rs2238289": {
+    "gene": "HERC2",
+    "traits": [
+      "skin",
+      "hair"
+    ],
+    "effect_allele": "C",
+    "other_allele": "T",
+    "confidence": "C",
+    "note": "",
+    "location": {
+      "chrom": "15",
+      "pos38": 28208069,
+      "alleles": "A/G",
+      "strand": 1
+    },
+    "maf": 0.495683,
+    "call_rate_1000g": 1.0
+  },
+  "rs3114908": {
+    "gene": "ANKRD11",
+    "traits": [
+      "skin"
+    ],
+    "effect_allele": "T",
+    "other_allele": "C",
+    "confidence": "C",
+    "note": "",
+    "location": {
+      "chrom": "16",
+      "pos38": 89317317,
+      "alleles": "T/A/C/G",
+      "strand": 1
+    },
+    "maf": 0.310047,
+    "call_rate_1000g": 1.0
+  },
+  "rs3212355": {
+    "gene": "MC1R",
+    "traits": [
+      "skin",
+      "hair"
+    ],
+    "effect_allele": "T",
+    "other_allele": "C",
+    "confidence": "C",
+    "note": "",
+    "location": {
+      "chrom": "16",
+      "pos38": 89917970,
+      "alleles": "C/T",
+      "strand": 1
+    },
+    "maf": 0.0280612,
+    "call_rate_1000g": 1.0
+  },
+  "rs6497292": {
+    "gene": "HERC2",
+    "traits": [
+      "skin",
+      "eye"
+    ],
+    "effect_allele": "G",
+    "other_allele": "A",
+    "confidence": "C",
+    "note": "",
+    "location": {
+      "chrom": "15",
+      "pos38": 28251049,
+      "alleles": "A/G",
+      "strand": 1
+    },
+    "maf": 0.326727,
+    "call_rate_1000g": 1.0
+  },
+  "rs8051733": {
+    "gene": "DEF8/MC1R",
+    "traits": [
+      "skin"
+    ],
+    "effect_allele": "G",
+    "other_allele": "A",
+    "confidence": "C",
+    "note": "",
+    "location": {
+      "chrom": "16",
+      "pos38": 89957798,
+      "alleles": "A/G",
+      "strand": 1
+    },
+    "maf": 0.277865,
+    "call_rate_1000g": 1.0
+  },
+  "rs12350739": {
+    "gene": "BNC2",
+    "traits": [
+      "skin",
+      "tanning",
+      "freckles"
+    ],
+    "effect_allele": "A",
+    "other_allele": "G",
+    "confidence": "B",
+    "note": "56 % en Europe contre 2 % en Afrique : l'un des rares marqueurs de pigmentation r\u00e9ellement polymorphes \u00e0 l'int\u00e9rieur de l'Europe.",
+    "location": {
+      "chrom": "9",
+      "pos38": 16885019,
+      "alleles": "G/A/C/T",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0,
+    "eur_freq_observed": 0.5646,
+    "eur_freq_expected": 0.57
+  },
+  "rs2153271": {
+    "gene": "BNC2",
+    "traits": [
+      "skin",
+      "tanning",
+      "freckles"
+    ],
+    "effect_allele": "T",
+    "other_allele": "C",
+    "confidence": "B",
+    "note": "58 % en Europe. Associ\u00e9 au teint clair et aux \u00e9ph\u00e9lides.",
+    "location": {
+      "chrom": "9",
+      "pos38": 16864523,
+      "alleles": "C/G/T",
+      "strand": 1
+    },
+    "maf": 0.288854,
+    "call_rate_1000g": 1.0,
+    "eur_freq_observed": 0.5805,
+    "eur_freq_expected": 0.58
+  },
+  "rs1800404": {
+    "gene": "OCA2",
+    "traits": [
+      "skin",
+      "tanning"
+    ],
+    "effect_allele": "T",
+    "other_allele": "C",
+    "confidence": "B",
+    "note": "79 % en Europe contre 13 % en Afrique.",
+    "location": {
+      "chrom": "15",
+      "pos38": 27990627,
+      "alleles": "C/A/T",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0,
+    "eur_freq_observed": 0.7863,
+    "eur_freq_expected": 0.79
+  },
+  "rs10831496": {
+    "gene": "GRM5/TYR",
+    "traits": [
+      "skin",
+      "tanning"
+    ],
+    "effect_allele": "A",
+    "other_allele": "G",
+    "confidence": "C",
+    "note": "R\u00e9gion r\u00e9gulatrice en amont de TYR.",
+    "location": {
+      "chrom": "11",
+      "pos38": 88824823,
+      "alleles": "A/C/G/T",
+      "strand": 1
+    },
+    "maf": 0.353414,
+    "call_rate_1000g": 1.0,
+    "eur_freq_observed": 0.6849,
+    "eur_freq_expected": 0.69
+  },
+  "rs6058017": {
+    "gene": "ASIP",
+    "traits": [
+      "skin",
+      "tanning"
+    ],
+    "effect_allele": "G",
+    "other_allele": "A",
+    "confidence": "B",
+    "note": "79 % en Afrique contre 10 % en Europe : all\u00e8le d'assombrissement.",
+    "location": {
+      "chrom": "20",
+      "pos38": 34269192,
+      "alleles": "A/G",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0,
+    "eur_freq_observed": 0.1034,
+    "eur_freq_expected": 0.1
+  },
+  "rs4911442": {
+    "gene": "ASIP",
+    "traits": [
+      "skin",
+      "tanning"
+    ],
+    "effect_allele": "G",
+    "other_allele": "A",
+    "confidence": "C",
+    "note": "R\u00e9gion ASIP, associ\u00e9e \u00e0 la r\u00e9ponse au soleil.",
+    "location": {
+      "chrom": "20",
+      "pos38": 34767243,
+      "alleles": "G/A/C",
+      "strand": 1
+    },
+    "maf": 0.0331633,
+    "call_rate_1000g": 1.0,
+    "eur_freq_observed": 0.0875,
+    "eur_freq_expected": 0.087
+  },
+  "rs7568369": {
+    "gene": "",
+    "traits": [
+      "tanning",
+      "skin"
+    ],
+    "effect_allele": "T",
+    "other_allele": "G",
+    "confidence": "C",
+    "note": "Associ\u00e9 \u00e0 la capacit\u00e9 de bronzage.",
+    "location": {
+      "chrom": "2",
+      "pos38": 207166591,
+      "alleles": "G/T",
+      "strand": 1
+    },
+    "maf": 0.328297,
+    "call_rate_1000g": 1.0,
+    "eur_freq_observed": 0.3658,
+    "eur_freq_expected": 0.37
+  },
+  "rs35264875": {
+    "gene": "TPCN2",
+    "traits": [
+      "hair"
+    ],
+    "effect_allele": "T",
+    "other_allele": "A",
+    "confidence": "B",
+    "note": "p.Gly734Glu. 20 % en Europe, associ\u00e9 aux cheveux blonds.",
+    "location": {
+      "chrom": "11",
+      "pos38": 69078931,
+      "alleles": "A/C/G/T",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0,
+    "eur_freq_observed": 0.1988,
+    "eur_freq_expected": 0.2
+  },
+  "rs3827760": {
+    "gene": "EDAR",
+    "traits": [
+      "hairtexture",
+      "edar"
+    ],
+    "effect_allele": "G",
+    "other_allele": "A",
+    "confidence": "A",
+    "note": "p.Val370Ala. 87 % en Asie de l'Est, ~1 % ailleurs \u2014 l'un des plus forts signaux de s\u00e9lection du g\u00e9nome humain. Cheveux \u00e9pais et raides, incisives en pelle, davantage de glandes sudoripares, morphologie mammaire diff\u00e9rente.",
+    "location": {
+      "chrom": "2",
+      "pos38": 108897145,
+      "alleles": "A/C/G",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0,
+    "eur_freq_observed": 0.0109,
+    "eur_freq_expected": 0.011
+  },
+  "rs11803731": {
+    "gene": "TCHH",
+    "traits": [
+      "hairtexture"
+    ],
+    "effect_allele": "T",
+    "other_allele": "A",
+    "confidence": "A",
+    "note": "p.Leu55Met de la trichohyaline. 23 % en Europe, absent ailleurs : all\u00e8le \u00ab cheveux raides \u00bb proprement europ\u00e9en.",
+    "location": {
+      "chrom": "1",
+      "pos38": 152110849,
+      "alleles": "A/C/G/T",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0,
+    "eur_freq_observed": 0.2286,
+    "eur_freq_expected": 0.23
+  },
+  "rs17646946": {
+    "gene": "TCHH",
+    "traits": [
+      "hairtexture"
+    ],
+    "effect_allele": "A",
+    "other_allele": "G",
+    "confidence": "B",
+    "note": "En d\u00e9s\u00e9quilibre de liaison avec rs11803731.",
+    "location": {
+      "chrom": "1",
+      "pos38": 152090291,
+      "alleles": "G/A",
+      "strand": 1
+    },
+    "maf": 0.112441,
+    "call_rate_1000g": 1.0,
+    "eur_freq_observed": 0.2425,
+    "eur_freq_expected": 0.24
+  },
+  "rs7349332": {
+    "gene": "WNT10A",
+    "traits": [
+      "hairtexture"
+    ],
+    "effect_allele": "T",
+    "other_allele": "C",
+    "confidence": "C",
+    "note": "",
+    "location": {
+      "chrom": "2",
+      "pos38": 218891661,
+      "alleles": "C/G/T",
+      "strand": 1
+    },
+    "maf": 0.150903,
+    "call_rate_1000g": 1.0
+  },
+  "rs1268789": {
+    "gene": "LCE3E",
+    "traits": [
+      "hairtexture"
+    ],
+    "effect_allele": "C",
+    "other_allele": "T",
+    "confidence": "C",
+    "note": "",
+    "location": {
+      "chrom": "4",
+      "pos38": 78359539,
+      "alleles": "T/C/G",
+      "strand": 1
+    },
+    "maf": 0.455455,
+    "call_rate_1000g": 1.0
+  },
+  "rs505922": {
+    "gene": "ABO",
+    "traits": [
+      "abo"
+    ],
+    "effect_allele": "T",
+    "other_allele": "C",
+    "confidence": "B",
+    "note": "Marqueur substitut de l'all\u00e8le O. Orientation tranch\u00e9e par deux preuves ind\u00e9pendantes : l'all\u00e8le T est \u00e0 63 % en Europe, ce qui donne ~40 % de groupe O (valeur r\u00e9elle ~43 %), et il est n\u00e9gativement corr\u00e9l\u00e9 \u00e0 l'all\u00e8le B \u2014 or O et B ne peuvent pas \u00eatre port\u00e9s par le m\u00eame chromosome.",
+    "location": {
+      "chrom": "9",
+      "pos38": 133273813,
+      "alleles": "C/T",
+      "strand": 1
+    },
+    "maf": 0.353611,
+    "call_rate_1000g": 1.0,
+    "eur_freq_observed": 0.6322,
+    "eur_freq_expected": 0.632
+  },
+  "rs8176746": {
+    "gene": "ABO",
+    "traits": [
+      "abo"
+    ],
+    "effect_allele": "T",
+    "other_allele": "G",
+    "confidence": "B",
+    "note": "Distingue l'all\u00e8le B de l'all\u00e8le A (p.Leu266Met). 8 % en Europe, 19 % en Asie de l'Est \u2014 coh\u00e9rent avec la fr\u00e9quence du groupe B.",
+    "location": {
+      "chrom": "9",
+      "pos38": 133255935,
+      "alleles": "G/A/T",
+      "strand": 1
+    },
+    "maf": 0.153061,
+    "call_rate_1000g": 1.0,
+    "eur_freq_observed": 0.0845,
+    "eur_freq_expected": 0.08
+  },
+  "rs1801260": {
+    "gene": "CLOCK",
+    "traits": [
+      "chronotype"
+    ],
+    "effect_allele": "G",
+    "other_allele": "A",
+    "confidence": "C",
+    "note": "Variant 3111T>C du g\u00e8ne de l'horloge circadienne, associ\u00e9 \u00e0 une pr\u00e9f\u00e9rence vesp\u00e9rale et \u00e0 un endormissement plus tardif.",
+    "location": {
+      "chrom": "4",
+      "pos38": 55435202,
+      "alleles": "A/G",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0,
+    "eur_freq_observed": 0.3052,
+    "eur_freq_expected": 0.31
+  },
+  "rs6746030": {
+    "gene": "SCN9A",
+    "traits": [
+      "pain"
+    ],
+    "effect_allele": "A",
+    "other_allele": "G",
+    "confidence": "B",
+    "note": "p.Arg1150Trp sur le canal sodique Nav1.7, central dans la transmission de la douleur. L'all\u00e8le A augmente la sensibilit\u00e9 douloureuse.",
+    "location": {
+      "chrom": "2",
+      "pos38": 166242648,
+      "alleles": "A/C/G",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0,
+    "eur_freq_observed": 0.1262,
+    "eur_freq_expected": 0.13
+  },
+  "rs2219783": {
+    "gene": "PAX3",
+    "traits": [
+      "eyebrow"
+    ],
+    "effect_allele": "A",
+    "other_allele": "G",
+    "confidence": "C",
+    "note": "R\u00e9gion PAX3, qui commande une grande part de la morphologie du visage ; associ\u00e9e \u00e0 la pilosit\u00e9 entre les sourcils.",
+    "location": {
+      "chrom": "11",
+      "pos38": 27389751,
+      "alleles": "G/A/T",
+      "strand": 1
+    },
+    "maf": 0.159733,
+    "call_rate_1000g": 1.0,
+    "eur_freq_observed": 0.9135,
+    "eur_freq_expected": 0.914
+  },
+  "rs1041549": {
+    "gene": "FOXL2",
+    "traits": [
+      "eyebrow"
+    ],
+    "effect_allele": "A",
+    "other_allele": "G",
+    "confidence": "C",
+    "note": "Associ\u00e9 \u00e0 l'\u00e9paisseur des sourcils. Site tri-all\u00e9lique (G/A/T) dont seuls A et G sont observ\u00e9s dans le 1000 Genomes.",
+    "location": {
+      "chrom": "10",
+      "pos38": 20282095,
+      "alleles": "G/A/T",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0,
+    "eur_freq_observed": 0.7833,
+    "eur_freq_expected": 0.783
+  },
+  "rs1805007": {
+    "gene": "MC1R",
+    "traits": [
+      "hair",
+      "freckles",
+      "skin"
+    ],
+    "effect_allele": "T",
+    "other_allele": "C",
+    "confidence": "A",
+    "note": "p.Arg151Cys \u2014 variant R majeur. All\u00e8le roux classique.",
+    "location": {
+      "chrom": "16",
+      "pos38": 89919709,
+      "alleles": "C/A/G/T",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0
+  },
+  "rs1805008": {
+    "gene": "MC1R",
+    "traits": [
+      "hair",
+      "freckles",
+      "skin"
+    ],
+    "effect_allele": "T",
+    "other_allele": "C",
+    "confidence": "A",
+    "note": "p.Arg160Trp \u2014 variant R majeur.",
+    "location": {
+      "chrom": "16",
+      "pos38": 89919736,
+      "alleles": "C/T",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0
+  },
+  "rs1805009": {
+    "gene": "MC1R",
+    "traits": [
+      "hair",
+      "freckles",
+      "skin"
+    ],
+    "effect_allele": "C",
+    "other_allele": "G",
+    "confidence": "A",
+    "note": "p.Asp294His \u2014 variant R majeur. All\u00e8le C (=His294) rare : ~1 % en Europe, mais fort effet roux.",
+    "location": {
+      "chrom": "16",
+      "pos38": 89920138,
+      "alleles": "G/A/C",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0,
+    "eur_freq_observed": 0.008,
+    "eur_freq_expected": 0.008
+  },
+  "rs11547464": {
+    "gene": "MC1R",
+    "traits": [
+      "hair",
+      "freckles"
+    ],
+    "effect_allele": "A",
+    "other_allele": "G",
+    "confidence": "B",
+    "note": "p.Arg142His \u2014 variant R.",
+    "location": {
+      "chrom": "16",
+      "pos38": 89919683,
+      "alleles": "G/A",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0
+  },
+  "rs1805006": {
+    "gene": "MC1R",
+    "traits": [
+      "hair",
+      "freckles"
+    ],
+    "effect_allele": "A",
+    "other_allele": "C",
+    "confidence": "B",
+    "note": "p.Asp84Glu \u2014 variant R.",
+    "location": {
+      "chrom": "16",
+      "pos38": 89919510,
+      "alleles": "C/A/G",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0
+  },
+  "rs1805005": {
+    "gene": "MC1R",
+    "traits": [
+      "hair",
+      "skin"
+    ],
+    "effect_allele": "T",
+    "other_allele": "G",
+    "confidence": "C",
+    "note": "p.Val60Leu \u2014 variant r (effet faible).",
+    "location": {
+      "chrom": "16",
+      "pos38": 89919436,
+      "alleles": "G/T",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0
+  },
+  "rs2228479": {
+    "gene": "MC1R",
+    "traits": [
+      "hair",
+      "skin"
+    ],
+    "effect_allele": "A",
+    "other_allele": "G",
+    "confidence": "C",
+    "note": "p.Val92Met \u2014 variant r (effet faible).",
+    "location": {
+      "chrom": "16",
+      "pos38": 89919532,
+      "alleles": "G/A/C",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0
+  },
+  "rs885479": {
+    "gene": "MC1R",
+    "traits": [
+      "skin"
+    ],
+    "effect_allele": "A",
+    "other_allele": "G",
+    "confidence": "C",
+    "note": "p.Arg163Gln \u2014 fr\u00e9quent en Asie de l'Est.",
+    "location": {
+      "chrom": "16",
+      "pos38": 89919746,
+      "alleles": "G/A/C",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0
+  },
+  "rs1110400": {
+    "gene": "MC1R",
+    "traits": [
+      "hair",
+      "skin"
+    ],
+    "effect_allele": "C",
+    "other_allele": "T",
+    "confidence": "C",
+    "note": "p.Ile155Thr \u2014 variant R rare.",
+    "location": {
+      "chrom": "16",
+      "pos38": 89919722,
+      "alleles": "T/C",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0
+  },
+  "rs1015362": {
+    "gene": "ASIP",
+    "traits": [
+      "freckles",
+      "hair"
+    ],
+    "effect_allele": "G",
+    "other_allele": "A",
+    "confidence": "B",
+    "note": "R\u00e9gion ASIP : taches de rousseur et sensibilit\u00e9 au soleil.",
+    "location": {
+      "chrom": "20",
+      "pos38": 34150806,
+      "alleles": "C/T",
+      "strand": 1
+    },
+    "maf": 0.395801,
+    "call_rate_1000g": 1.0
+  },
+  "rs4911414": {
+    "gene": "ASIP",
+    "traits": [
+      "freckles",
+      "hair"
+    ],
+    "effect_allele": "T",
+    "other_allele": "G",
+    "confidence": "B",
+    "note": "",
+    "location": {
+      "chrom": "20",
+      "pos38": 34141638,
+      "alleles": "T/A/G",
+      "strand": 1
+    },
+    "maf": 0.201531,
+    "call_rate_1000g": 1.0
+  },
+  "rs6152": {
+    "gene": "AR/EDA2R",
+    "traits": [
+      "baldness"
+    ],
+    "effect_allele": "A",
+    "other_allele": "G",
+    "confidence": "A",
+    "note": "Locus du r\u00e9cepteur aux androg\u00e8nes sur le chromosome X \u2014 le plus fort signal connu pour la calvitie masculine. H\u00e9rit\u00e9 de la m\u00e8re.",
+    "location": {
+      "chrom": "X",
+      "pos38": 67545785,
+      "alleles": "G/A/T",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0
+  },
+  "rs1160312": {
+    "gene": "AR/EDA2R",
+    "traits": [
+      "baldness"
+    ],
+    "effect_allele": "A",
+    "other_allele": "G",
+    "confidence": "B",
+    "note": "",
+    "location": {
+      "chrom": "20",
+      "pos38": 22069865,
+      "alleles": "A/C/G/T",
+      "strand": 1
+    },
+    "maf": 0.378336,
+    "call_rate_1000g": 1.0
+  },
+  "rs2497938": {
+    "gene": "AR/EDA2R",
+    "traits": [
+      "baldness"
+    ],
+    "effect_allele": "C",
+    "other_allele": "T",
+    "confidence": "B",
+    "note": "",
+    "location": {
+      "chrom": "X",
+      "pos38": 67343176,
+      "alleles": "T/C",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0
+  },
+  "rs12565727": {
+    "gene": "TARDBP",
+    "traits": [
+      "baldness"
+    ],
+    "effect_allele": "T",
+    "other_allele": "C",
+    "confidence": "C",
+    "note": "",
+    "location": {
+      "chrom": "1",
+      "pos38": 10973025,
+      "alleles": "A/G",
+      "strand": 1
+    },
+    "maf": 0.326334,
+    "call_rate_1000g": 1.0
+  },
+  "rs756853": {
+    "gene": "HDAC9",
+    "traits": [
+      "baldness"
+    ],
+    "effect_allele": "G",
+    "other_allele": "A",
+    "confidence": "C",
+    "note": "",
+    "location": {
+      "chrom": "7",
+      "pos38": 18850377,
+      "alleles": "G/A/C",
+      "strand": 1
+    },
+    "maf": 0.494309,
+    "call_rate_1000g": 1.0
+  },
+  "rs4988235": {
+    "gene": "MCM6/LCT",
+    "traits": [
+      "lactase"
+    ],
+    "effect_allele": "T",
+    "other_allele": "C",
+    "confidence": "A",
+    "note": "Persistance de la lactase \u00e0 l'\u00e2ge adulte (variant europ\u00e9en). T = tol\u00e9rance au lactose, dominant. C/C = intol\u00e9rance probable, mais d'autres variants africains/arabes existent (rs145946881, rs41380347) non couverts par les puces grand public.",
+    "location": {
+      "chrom": "2",
+      "pos38": 135851076,
+      "alleles": "G/A/C/T",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0
+  },
+  "rs17822931": {
+    "gene": "ABCC11",
+    "traits": [
+      "earwax",
+      "bodyodour"
+    ],
+    "effect_allele": "T",
+    "other_allele": "C",
+    "confidence": "A",
+    "note": "p.Gly180Arg. T/T = c\u00e9rumen sec + tr\u00e8s peu d'odeur corporelle axillaire ; quasi fix\u00e9 en Asie de l'Est. C = c\u00e9rumen humide.",
+    "location": {
+      "chrom": "16",
+      "pos38": 48224287,
+      "alleles": "C/G/T",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0
+  },
+  "rs671": {
+    "gene": "ALDH2",
+    "traits": [
+      "alcoholflush"
+    ],
+    "effect_allele": "A",
+    "other_allele": "G",
+    "confidence": "A",
+    "note": "ALDH2*2. All\u00e8le A = rougeur au visage apr\u00e8s alcool (dominant). Pr\u00e9sent chez ~35-40 % des Asiatiques de l'Est, quasi absent ailleurs.",
+    "location": {
+      "chrom": "12",
+      "pos38": 111803962,
+      "alleles": "G/A",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0
+  },
+  "rs1229984": {
+    "gene": "ADH1B",
+    "traits": [
+      "alcoholflush"
+    ],
+    "effect_allele": "A",
+    "other_allele": "G",
+    "confidence": "B",
+    "note": "p.Arg48His. M\u00e9tabolisme rapide de l'\u00e9thanol.",
+    "location": {
+      "chrom": "4",
+      "pos38": 99318162,
+      "alleles": "T/A/C/G",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0
+  },
+  "rs1815739": {
+    "gene": "ACTN3",
+    "traits": [
+      "muscle"
+    ],
+    "effect_allele": "T",
+    "other_allele": "C",
+    "confidence": "A",
+    "note": "p.Arg577Ter \u2014 \u00ab g\u00e8ne du sprint \u00bb. C = alpha-actinine-3 fonctionnelle (fibres rapides, force/vitesse). T/T = absence totale de la prot\u00e9ine, profil endurance ; ~18 % des Europ\u00e9ens.",
+    "location": {
+      "chrom": "11",
+      "pos38": 66560624,
+      "alleles": "C/A/T",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0
+  },
+  "rs762551": {
+    "gene": "CYP1A2",
+    "traits": [
+      "caffeine"
+    ],
+    "effect_allele": "A",
+    "other_allele": "C",
+    "confidence": "B",
+    "note": "CYP1A2*1F. A/A = m\u00e9taboliseur rapide de la caf\u00e9ine.",
+    "location": {
+      "chrom": "15",
+      "pos38": 74749576,
+      "alleles": "C/A/G",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0
+  },
+  "rs601338": {
+    "gene": "FUT2",
+    "traits": [
+      "secretor"
+    ],
+    "effect_allele": "A",
+    "other_allele": "G",
+    "confidence": "A",
+    "note": "p.Trp154Ter. A/A = non-s\u00e9cr\u00e9teur : antig\u00e8nes ABO absents de la salive et des muqueuses, r\u00e9sistance au norovirus.",
+    "location": {
+      "chrom": "19",
+      "pos38": 48703417,
+      "alleles": "G/A",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0
+  },
+  "rs713598": {
+    "gene": "TAS2R38",
+    "traits": [
+      "bittertaste"
+    ],
+    "effect_allele": "C",
+    "other_allele": "G",
+    "confidence": "A",
+    "note": "p.Ala49Pro \u2014 all\u00e8le C = Pro49, composante PAV (go\u00fbteur).",
+    "location": {
+      "chrom": "7",
+      "pos38": 141973545,
+      "alleles": "C/A/G/T",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0,
+    "eur_freq_observed": 0.5775,
+    "eur_freq_expected": 0.58
+  },
+  "rs1726866": {
+    "gene": "TAS2R38",
+    "traits": [
+      "bittertaste"
+    ],
+    "effect_allele": "A",
+    "other_allele": "G",
+    "confidence": "A",
+    "note": "p.Val262Ala \u2014 all\u00e8le A = Ala262, composante PAV.",
+    "location": {
+      "chrom": "7",
+      "pos38": 141972905,
+      "alleles": "G/A",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0,
+    "eur_freq_observed": 0.5388,
+    "eur_freq_expected": 0.54
+  },
+  "rs10246939": {
+    "gene": "TAS2R38",
+    "traits": [
+      "bittertaste"
+    ],
+    "effect_allele": "T",
+    "other_allele": "C",
+    "confidence": "A",
+    "note": "p.Ile296Val \u2014 all\u00e8le T = Val296, composante PAV.",
+    "location": {
+      "chrom": "7",
+      "pos38": 141972804,
+      "alleles": "T/C",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0,
+    "eur_freq_observed": 0.5388,
+    "eur_freq_expected": 0.54
+  },
+  "rs72921001": {
+    "gene": "OR6A2",
+    "traits": [
+      "cilantro"
+    ],
+    "effect_allele": "C",
+    "other_allele": "A",
+    "confidence": "B",
+    "note": "R\u00e9cepteur olfactif des ald\u00e9hydes : all\u00e8le C = la coriandre a un go\u00fbt de savon.",
+    "location": {
+      "chrom": "11",
+      "pos38": 6868417,
+      "alleles": "C/A",
+      "strand": 1
+    },
+    "maf": 0.32398,
+    "call_rate_1000g": 1.0
+  },
+  "rs10427255": {
+    "gene": "",
+    "traits": [
+      "photicsneeze"
+    ],
+    "effect_allele": "C",
+    "other_allele": "T",
+    "confidence": "B",
+    "note": "R\u00e9flexe photo-sternutatoire (\u00e9ternuement au soleil).",
+    "location": {
+      "chrom": "2",
+      "pos38": 145367955,
+      "alleles": "C/T",
+      "strand": 1
+    },
+    "maf": 0.436813,
+    "call_rate_1000g": 1.0
+  },
+  "rs4481887": {
+    "gene": "OR2M7",
+    "traits": [
+      "asparagus"
+    ],
+    "effect_allele": "G",
+    "other_allele": "A",
+    "confidence": "B",
+    "note": "Capacit\u00e9 \u00e0 d\u00e9tecter l'odeur de l'urine apr\u00e8s avoir mang\u00e9 des asperges.",
+    "location": {
+      "chrom": "1",
+      "pos38": 248333561,
+      "alleles": "A/G/T",
+      "strand": 1
+    },
+    "maf": 0.159733,
+    "call_rate_1000g": 1.0
+  },
+  "rs1042725": {
+    "gene": "HMGA2",
+    "traits": [
+      "height"
+    ],
+    "effect_allele": "C",
+    "other_allele": "T",
+    "confidence": "B",
+    "note": "~+0.4 cm par all\u00e8le C.",
+    "location": {
+      "chrom": "12",
+      "pos38": 65964567,
+      "alleles": "C/T",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0
+  },
+  "rs143384": {
+    "gene": "GDF5",
+    "traits": [
+      "height"
+    ],
+    "effect_allele": "A",
+    "other_allele": "G",
+    "confidence": "B",
+    "note": "L'un des plus forts effets communs connus sur la taille.",
+    "location": {
+      "chrom": "20",
+      "pos38": 35437976,
+      "alleles": "G/A",
+      "strand": 1
+    },
+    "maf": 0.437206,
+    "call_rate_1000g": 1.0
+  },
+  "rs2069502": {
+    "gene": "CCND3",
+    "traits": [
+      "height"
+    ],
+    "effect_allele": "T",
+    "other_allele": "C",
+    "confidence": "C",
+    "note": "",
+    "location": {
+      "chrom": "12",
+      "pos38": 57750882,
+      "alleles": "C/A/G/T",
+      "strand": 1
+    },
+    "maf": null,
+    "call_rate_1000g": 1.0
+  },
+  "rs11205277": {
+    "gene": "HIST2/SF3B4",
+    "traits": [
+      "height"
+    ],
+    "effect_allele": "A",
+    "other_allele": "G",
+    "confidence": "C",
+    "note": "",
+    "location": {
+      "chrom": "1",
+      "pos38": 149920979,
+      "alleles": "A/C/G/T",
+      "strand": 1
+    },
+    "maf": 0.253728,
+    "call_rate_1000g": 1.0
+  },
+  "rs6830062": {
+    "gene": "LCORL",
+    "traits": [
+      "height"
+    ],
+    "effect_allele": "C",
+    "other_allele": "T",
+    "confidence": "C",
+    "note": "",
+    "location": {
+      "chrom": "4",
+      "pos38": 18016107,
+      "alleles": "T/C",
+      "strand": 1
+    },
+    "maf": 0.266091,
+    "call_rate_1000g": 1.0
+  },
+  "rs7571816": {
+    "gene": "UQCC/GDF5",
+    "traits": [
+      "height"
+    ],
+    "effect_allele": "G",
+    "other_allele": "A",
+    "confidence": "C",
+    "note": "",
+    "location": {
+      "chrom": "2",
+      "pos38": 232212354,
+      "alleles": "A/G",
+      "strand": 1
+    },
+    "maf": 0.178768,
+    "call_rate_1000g": 1.0
+  }
+}

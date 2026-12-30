@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNA Decoder</title>
+<meta name="claude:search" content="A tool that reads a raw DNA file (23andMe, AncestryDNA, MyHeritage, VCF) and predicts around twenty physical traits: eye colour, hair colour, hair texture, skin tone, sun response, freckles, ABO blood group, lactose tolerance, earwax type, alcohol flush, muscle fibre type, bitter taste perception, chronotype. The models are calibrated on the 2504 public genomes of the 1000 Genomes Project. All computation happens in the browser; the file is never uploaded. Seven real genomes are provided as examples. Looks like a genomics laboratory instrument.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Laboratory instrument: single column, stacked result cards, IBM Plex
+   typography (serif for headings, mono for genotypes).
+   The four bases A/C/G/T keep their conventional Sanger sequencing
+   colours. */
+:root {
+  --bg: #eef1f4;
+  --surface: #ffffff;
+  --surface-2: #f5f7f9;
+  --ink: #0f171e;
+  --ink-soft: #566573;
+  --ink-faint: #8a97a3;
+  --line: #d6dde4;
+  --line-strong: #b6c1cc;
+  --accent: #00707d;
+  --accent-soft: #d3e9eb;
+  --base-a: #2f9e4f;
+  --base-c: #2b6fd0;
+  --base-g: #c98416;
+  --base-t: #cf4740;
+  --good: #1d7a4c;
+  --warn: #9a6b00;
+  --crit: #b23b33;
+  --shadow: 0 1px 2px rgba(15,23,30,.06), 0 4px 14px rgba(15,23,30,.05);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1118;
+    --surface: #131c25;
+    --surface-2: #18232e;
+    --ink: #e7edf3;
+    --ink-soft: #9aa9b7;
+    --ink-faint: #6b7b8a;
+    --line: #243242;
+    --line-strong: #35475a;
+    --accent: #3ec9d6;
+    --accent-soft: #11363b;
+    --base-a: #4cc46d;
+    --base-c: #5a97ea;
+    --base-g: #e0a33f;
+    --base-t: #e8675f;
+    --good: #4cc46d;
+    --warn: #e0a33f;
+    --crit: #e8675f;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 6px 20px rgba(0,0,0,.3);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b1118; --surface: #131c25; --surface-2: #18232e;
+  --ink: #e7edf3; --ink-soft: #9aa9b7; --ink-faint: #6b7b8a;
+  --line: #243242; --line-strong: #35475a;
+  --accent: #3ec9d6; --accent-soft: #11363b;
+  --base-a: #4cc46d; --base-c: #5a97ea; --base-g: #e0a33f; --base-t: #e8675f;
+  --good: #4cc46d; --warn: #e0a33f; --crit: #e8675f;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 6px 20px rgba(0,0,0,.3);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.6 "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1000px; margin: 0 auto; padding: 32px 20px 72px; }
+h1, h2, h3 { font-family: "IBM Plex Serif", Georgia, serif; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(30px, 5vw, 44px); font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
+h2 { font-size: 21px; font-weight: 600; letter-spacing: -.01em; }
+h3 { font-size: 17px; font-weight: 600; }
+p { margin: 0; }
+code, .mono { font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; }
+a { color: var(--accent); }
+
+/* ---------- header ---------- */
+header { border-bottom: 1px solid var(--line); padding-bottom: 24px; margin-bottom: 28px; }
+.eyebrow {
+  font: 600 11px/1 "IBM Plex Mono", monospace; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 14px;
+}
+.lede { color: var(--ink-soft); max-width: 62ch; margin-top: 14px; font-size: 16.5px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.fact {
+  display: flex; align-items: baseline; gap: 7px;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 6px; padding: 7px 11px;
+}
+.fact b { font: 600 14px/1 "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; }
+.fact span { font-size: 12.5px; color: var(--ink-soft); }
+
+/* ---------- intake ---------- */
+.intake {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 10px; box-shadow: var(--shadow); padding: 22px;
+  margin-bottom: 28px;
+}
+.drop {
+  border: 1.5px dashed var(--line-strong); border-radius: 8px;
+  padding: 26px 20px; text-align: center; background: var(--surface-2);
+  transition: border-color .15s, background .15s;
+}
+.drop.hot { border-color: var(--accent); background: var(--accent-soft); }
+.drop p { color: var(--ink-soft); font-size: 14.5px; margin-top: 6px; }
+.btn {
+  font: 600 14.5px/1 "IBM Plex Sans", sans-serif; cursor: pointer;
+  background: var(--accent); color: #fff; border: 1px solid transparent;
+  border-radius: 6px; padding: 10px 18px;
+}
+:root[data-theme="dark"] .btn, :root:not([data-theme="light"]) .btn { color: #06222a; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .btn { color: #fff; } }
+.btn:hover { filter: brightness(1.08); }
+.btn:focus-visible, .chip:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.privacy {
+  display: flex; gap: 9px; align-items: flex-start; margin-top: 16px;
+  font-size: 13.5px; color: var(--ink-soft); line-height: 1.5;
+}
+.privacy svg { flex: none; margin-top: 2px; color: var(--good); }
+
+.samples { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+.samples h3 { font-size: 14px; margin-bottom: 4px; }
+.samples > p { font-size: 13.5px; color: var(--ink-soft); margin-bottom: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.chip {
+  font: 500 13px/1 "IBM Plex Sans", sans-serif; cursor: pointer;
+  background: var(--surface-2); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 999px; padding: 7px 13px;
+}
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+:root[data-theme="dark"] .chip[aria-pressed="true"] { color: #06222a; }
+
+/* ---------- file intake ---------- */
+.readout {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1px; background: var(--line); border: 1px solid var(--line);
+  border-radius: 8px; overflow: hidden; margin-bottom: 28px;
+}
+.readout div { background: var(--surface); padding: 12px 14px; }
+.readout dt { font: 600 10.5px/1 "IBM Plex Mono", monospace; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--ink-faint); margin-bottom: 5px; }
+.readout dd { margin: 0; font: 500 15px/1.3 "IBM Plex Mono", monospace;
+  font-variant-numeric: tabular-nums; }
+
+/* ---------- sections ---------- */
+section { margin-bottom: 32px; }
+.shead { display: flex; align-items: baseline; justify-content: space-between;
+  gap: 16px; margin-bottom: 14px; padding-bottom: 9px; border-bottom: 1px solid var(--line); }
+.shead .meta { font: 400 12.5px/1 "IBM Plex Mono", monospace; color: var(--ink-faint); }
+
+/* ---------- ascendance ---------- */
+.anc { display: grid; gap: 9px; }
+.anc-row { display: grid; grid-template-columns: 1fr 72px; gap: 12px; align-items: center; }
+.anc-label { font-size: 14.5px; }
+.anc-track { height: 7px; background: var(--surface-2); border: 1px solid var(--line);
+  border-radius: 999px; overflow: hidden; margin-top: 6px; }
+.anc-fill { height: 100%; background: var(--accent); }
+.anc-val { font: 600 14px/1 "IBM Plex Mono", monospace; text-align: right;
+  font-variant-numeric: tabular-nums; }
+
+/* ---------- fiches ---------- */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: var(--shadow); padding: 18px; display: flex; flex-direction: column;
+}
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.card h3 { margin-bottom: 2px; }
+.tier {
+  flex: none; font: 600 10px/1 "IBM Plex Mono", monospace; letter-spacing: .08em;
+  border-radius: 4px; padding: 4px 6px; border: 1px solid currentColor;
+}
+.tier-A { color: var(--good); }
+.tier-B { color: var(--warn); }
+.tier-C { color: var(--ink-faint); }
+.verdict { font: 600 19px/1.25 "IBM Plex Serif", Georgia, serif; margin: 10px 0 14px; }
+.bars { display: grid; gap: 7px; }
+.bar-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center;
+  font-size: 13.5px; }
+.bar-row.lead { font-weight: 600; }
+.bar-track { height: 6px; background: var(--surface-2); border: 1px solid var(--line);
+  border-radius: 999px; overflow: hidden; margin-top: 5px; }
+.bar-fill { height: 100%; background: var(--line-strong); }
+.bar-row.lead .bar-fill { background: var(--accent); }
+.bar-val { font: 500 13px/1 "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums;
+  color: var(--ink-soft); min-width: 44px; text-align: right; }
+.basis { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line);
+  font-size: 12.5px; color: var(--ink-soft); display: grid; gap: 5px; }
+.basis .mono { color: var(--ink); }
+.cardnote { margin-top: 11px; font-size: 12.5px; line-height: 1.55; color: var(--ink-soft); }
+.cardnote.warn { color: var(--warn); }
+
+/* ---------- genotypes ---------- */
+.geno { letter-spacing: .06em; font-weight: 600; }
+.geno .A { color: var(--base-a); } .geno .C { color: var(--base-c); }
+.geno .G { color: var(--base-g); } .geno .T { color: var(--base-t); }
+
+/* ---------- tableau ---------- */
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font: 600 11px/1 "IBM Plex Mono", monospace; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--ink-faint); background: var(--surface-2); }
+tbody tr:last-child td { border-bottom: 0; }
+td.wrap-cell { white-space: normal; min-width: 260px; color: var(--ink-soft); font-size: 12.5px; }
+
+/* ---------- method ---------- */
+.method { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+.method h3 { margin: 18px 0 6px; }
+.method h3:first-child { margin-top: 0; }
+.method p { color: var(--ink-soft); font-size: 14.5px; margin-bottom: 8px; }
+.method ul { margin: 6px 0 8px; padding-left: 20px; color: var(--ink-soft); font-size: 14.5px; }
+.method li { margin-bottom: 4px; }
+.callout { border-left: 3px solid var(--warn); background: var(--surface-2);
+  padding: 12px 14px; border-radius: 0 6px 6px 0; margin: 14px 0; }
+.callout p { color: var(--ink); font-size: 14px; }
+
+footer { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line);
+  font-size: 13px; color: var(--ink-faint); }
+.hidden { display: none !important; }
+.err { color: var(--crit); font-size: 14px; margin-top: 12px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+@media (max-width: 520px) { .wrap { padding: 20px 14px 56px; } .card { padding: 15px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">DNA phenotyping</div>
+  <h1>DNA Decoder</h1>
+  <p class="lede">
+    Drop in the raw export from your genetic test. The tool reads a panel of
+    validated markers and infers physical traits from it, with a probability
+    for each and the genotypes that carry it. The models are calibrated on
+    the public genomes of the 1000&nbsp;Genomes Project.
+  </p>
+  <div class="facts" id="facts"></div>
+</header>
+
+<div class="intake">
+  <div class="drop" id="drop">
+    <button class="btn" id="pick" type="button">Choose a DNA file</button>
+    <p>or drag it here — 23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA, LivingDNA, VCF (.txt, .csv, .vcf, .gz)</p>
+    <input type="file" id="file" accept=".txt,.csv,.tsv,.vcf,.gz,.zip" class="hidden">
+  </div>
+  <div class="privacy">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+    </svg>
+    <span>The file is read in your browser and is never sent anywhere. No
+    server receives it and nothing is stored. You can disconnect from the
+    network before dropping it in.</span>
+  </div>
+  <div class="err hidden" id="err"></div>
+
+  <div class="samples">
+    <h3>Try it with a real genome</h3>
+    <p>Seven people from the 1000&nbsp;Genomes Project — public, anonymised data.</p>
+    <div class="chips" id="chips"></div>
+  </div>
+</div>
+
+<dl class="readout" id="readout"></dl>
+
+<section id="ancestry-sec">
+  <div class="shead">
+    <h2>Ancestry</h2>
+    <span class="meta" id="anc-meta"></span>
+  </div>
+  <div class="anc" id="anc"></div>
+</section>
+
+<section>
+  <div class="shead">
+    <h2>Predicted traits</h2>
+    <span class="meta" id="pred-meta"></span>
+  </div>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section>
+  <div class="shead">
+    <h2>Markers read</h2>
+    <span class="meta" id="markers-meta"></span>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr>
+        <th>SNP</th><th>Gene</th><th>Genotype</th><th>Dosage</th>
+        <th>Tier</th><th>Traits</th><th>Note</th>
+      </tr></thead>
+      <tbody id="markers"></tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="shead"><h2>How it works</h2></div>
+  <div class="method">
+    <h3>Where the data comes from</h3>
+    <p>
+      The DNA comes from the <strong>1000&nbsp;Genomes Project</strong> (phase 3,
+      EMBL-EBI): <span id="m-samples">2504</span> sequenced people, 26
+      populations, public domain. The genotypes are fetched through the
+      Ensembl REST API, along with allele frequencies for the 32 reference
+      populations.
+    </p>
+    <div class="callout"><p>
+      The open databases that paired DNA with appearance <em>at the individual
+      level</em> no longer exist: openSNP shut down on 30 April 2025 and its
+      data was deleted. That changes what can legitimately be trained, and
+      the consequences are set out below.
+    </p></div>
+
+    <h3>Three families of model, with very different reliability</h3>
+    <ul>
+      <li><strong>Major-effect genes</strong> (earwax, lactose, alcohol, bitter
+      taste, muscle fibres, blue eyes) — a single gene governs, and the
+      genotype determines the phenotype with a published penetrance. This is
+      where the tool is most reliable, and a documented lookup table is the
+      right answer here, not a neural network.</li>
+      <li><strong>Ancestry</strong> — multinomial logistic regression trained on
+      the real population labels, with 5-fold cross-validation:
+      <strong id="m-anc">—</strong> out-of-sample accuracy across the
+      5&nbsp;super-populations. This is the tool's only genuine classification
+      score.</li>
+      <li><strong>Pigmentation</strong> (eyes, hair, skin) — a latent lightness
+      score feeding a cumulative logit model. The weights start from published
+      effect sizes; the scale, thresholds and weights are then fitted so that
+      the model, applied to the <span id="m-samples2">2504</span> real genomes,
+      reproduces each population's known phenotype prevalences.</li>
+    </ul>
+
+    <h3>What "calibrated" does and does not mean</h3>
+    <p>
+      For pigmentation, what is measured is agreement with <em>population
+      distributions</em>, not an individual classification accuracy. Mean
+      distance to the published prevalences (0 = perfect):
+      <span class="mono" id="m-cal">—</span>. A model that reproduces the
+      proportion of blue eyes in Finland well can still be wrong about any
+      given Finn. Real forensic systems (HIrisPlex-S) are trained on thousands
+      of individual genotype-phenotype pairs; their coefficients are not
+      openly available, hence this approach.
+    </p>
+
+    <h3>The limits that matter</h3>
+    <ul>
+      <li>Eye colour works well because a single variant, rs12913832, explains
+      about 75&nbsp;% of blue/brown variance. Nothing else in pigmentation is
+      that simple.</li>
+      <li>Skin tone predicts poorly <em>within</em> Europe: SLC24A5 and SLC45A2
+      are near fixed there, so almost no genetic variance is left to work
+      with. The literature finds the same. That is why the tool also predicts
+      <strong>sun response</strong>, which rests on MC1R, IRF4, BNC2 and ASIP —
+      all strongly polymorphic in Europe. For a European, "do I tan or do I
+      burn" is a far more predictable question than "what is my skin
+      tone".</li>
+      <li>Light skin in East Asians comes from <em>different</em> genes (OCA2
+      rs1800414) than in Europeans. A model that ignores this classifies East
+      Asians as dark-skinned — an error that occurred here before those
+      markers were added.</li>
+      <li>Height, baldness and behavioural traits are highly polygenic: a
+      handful of markers explains only a negligible fraction of them. Height
+      is shown as a tendency, with its explained variance stated.</li>
+      <li>Predictions are least reliable for people of admixed ancestry, or of
+      ancestries under-represented in the studies, which are overwhelmingly
+      European.</li>
+    </ul>
+
+    <h3>What this tool is not</h3>
+    <p>
+      It is not a medical test and it predicts no disease risk: no pathology
+      marker is in the panel. It is not an identification tool — you cannot
+      reconstruct a face from a genotype, and systems that claim to do so
+      greatly overstate what genetics allows. For a health question, speak to
+      a doctor or a genetic counsellor.
+    </p>
+  </div>
+</section>
+
+<footer>
+  Data: 1000&nbsp;Genomes Project phase 3 · Ensembl REST (EMBL-EBI) ·
+  <span id="m-markers2">—</span> markers · models calibrated on
+  <span id="m-samples3">—</span> genomes.
+  The panel is built from published pigmentation markers
+  (SLC24A5, SLC45A2, HERC2/OCA2, MC1R, IRF4, ASIP, TYR) and strong-effect
+  physiological variants (LCT, ABCC11, ALDH2, ACTN3, TAS2R38, FUT2).
+</footer>
+
+</div>
+
+<script type="module">
+// Interface. All prediction logic lives in decoder.js, which never touches
+// the DOM and is tested under Node against the Python implementation
+// (see decoder/validate.py).
+import { SUPERPOP, analyse, parseDNA, NOCALL } from './decoder.js';
+
+const $ = (id) => document.getElementById(id);
+const TIER_LABEL = { A: 'RELIABLE', B: 'MODERATE', C: 'INDICATIVE' };
+
+let B = null;
+
+const pct = (x) => (x * 100).toFixed(x >= 0.995 ? 0 : 1) + ' %';
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => (
+  { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function colorGeno(g) {
+  if (!g) return '<span style="color:var(--ink-faint)">not read</span>';
+  return `<span class="geno">${[...g].map((c) =>
+    'ACGT'.includes(c) ? `<span class="${c}">${c}</span>` : esc(c)).join('')}</span>`;
+}
+
+function bars(categories, probabilities) {
+  let top = 0;
+  probabilities.forEach((p, i) => { if (p > probabilities[top]) top = i; });
+  return categories.map((c, i) => {
+    if (probabilities[i] < 0.005 && i !== top) return '';
+    return `<div class="bar-row${i === top ? ' lead' : ''}">
+      <div><div>${esc(c)}</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${(probabilities[i] * 100).toFixed(1)}%"></div></div>
+      </div><div class="bar-val">${pct(probabilities[i])}</div></div>`;
+  }).join('');
+}
+
+function render(a) {
+  $('readout').innerHTML = [
+    ['Source', a.title],
+    ['Format', a.format],
+    ['Variants in file', a.total.toLocaleString('en-GB')],
+    ['Panel read', `${a.called} / ${a.totalPanel}`],
+    ['Strands corrected', String(a.flipped)],
+    ['Assembly', a.build],
+  ].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+
+  $('anc').innerHTML = a.ancestry.filter((r) => r.p >= 0.005).map((r) => `<div class="anc-row">
+    <div><div class="anc-label">${esc(SUPERPOP[r.group] ?? r.group)}</div>
+      <div class="anc-track"><div class="anc-fill" style="width:${(r.p * 100).toFixed(1)}%"></div></div>
+    </div><div class="anc-val">${pct(r.p)}</div></div>`).join('');
+  $('anc-meta').textContent =
+    `logistic regression · ${pct(B.metrics.ancestry_cv_accuracy)} 5-fold cross-validated`;
+
+  $('cards').innerHTML = a.predictions.map((p) => `<div class="card">
+    <div class="card-top">
+      <div><h3>${esc(p.label)}</h3></div>
+      <span class="tier tier-${p.tier}">${TIER_LABEL[p.tier] ?? p.tier}</span>
+    </div>
+    <div class="verdict">${esc(p.top)}</div>
+    <div class="bars">${bars(p.categories, p.probabilities)}</div>
+    ${p.basis.length ? `<div class="basis">${p.basis.map((b) =>
+      `<div><span class="mono">${esc(b.mono)}</span> — ${esc(b.text)}</div>`).join('')}</div>` : ''}
+    ${p.note ? `<p class="cardnote${p.note.startsWith('WARNING') ? ' warn' : ''}">${esc(p.note)}</p>` : ''}
+  </div>`).join('');
+  $('pred-meta').textContent = `${a.predictions.length} traits`;
+
+  const rows = [...a.calls.entries()].filter(([, c]) => c.genotype)
+    .sort(([x], [y]) => x.localeCompare(y, 'en', { numeric: true }));
+  $('markers').innerHTML = rows.map(([rsid, c]) => {
+    const v = B.variants[rsid] ?? {};
+    const n = B.markerNotes[rsid] ?? {};
+    const traits = (v.traits ?? []).map((t) => B.traitLabels[t] ?? t).join(', ');
+    return `<tr>
+      <td class="mono">${esc(rsid)}${c.flipped ? ' <span style="color:var(--warn)" title="strand complemented">&#8635;</span>' : ''}</td>
+      <td>${esc(v.gene || '—')}</td>
+      <td>${colorGeno(c.genotype)}</td>
+      <td class="mono">${c.dosage == null ? '—' : c.dosage}</td>
+      <td><span class="tier tier-${n.confidence ?? 'C'}">${n.confidence ?? '—'}</span></td>
+      <td>${esc(traits)}</td>
+      <td class="wrap-cell">${esc(n.note || '')}</td>
+    </tr>`;
+  }).join('');
+  $('markers-meta').textContent = `${rows.length} of ${a.totalPanel} markers read`;
+}
+
+function showError(msg) {
+  const e = $('err');
+  e.textContent = msg;
+  e.classList.remove('hidden');
+}
+
+async function handleFile(file) {
+  $('err').classList.add('hidden');
+  if (/\.zip$/i.test(file.name)) {
+    showError('Unzip the archive first: drop in the .txt or .csv file it contains.');
+    return;
+  }
+  try {
+    let text;
+    if (/\.gz$/i.test(file.name) && 'DecompressionStream' in window) {
+      text = await new Response(
+        file.stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    } else {
+      text = await file.text();
+    }
+    const parsed = parseDNA(text);
+    if (parsed.genotypes.size === 0) {
+      showError('No genotypes recognised. Check that this is the raw export from the test, not a PDF report or a summary.');
+      return;
+    }
+    document.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', 'false'));
+    render(analyse(parsed.genotypes, {
+      title: file.name, format: parsed.format, build: parsed.build,
+      total: parsed.total, sex: null,
+    }, B));
+    $('readout').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (e) {
+    showError('Could not read the file: ' + e.message);
+  }
+}
+
+function loadExample(ex, btn) {
+  document.querySelectorAll('.chip').forEach((c) =>
+    c.setAttribute('aria-pressed', String(c === btn)));
+  $('err').classList.add('hidden');
+  const g = new Map(Object.entries(ex.genotypes));
+  render(analyse(g, {
+    title: `${ex.place} — ${ex.id}`, format: '1000 Genomes (example)',
+    build: 'GRCh38', total: g.size,
+    sex: ex.sex === 'male' ? 'male' : ex.sex === 'female' ? 'female' : null,
+  }, B));
+}
+
+async function start() {
+  try {
+    B = await (await fetch('model.json')).json();
+  } catch (e) {
+    showError('Model not found. Run python -m decoder.export_web to regenerate it.');
+    return;
+  }
+  const m = B.metrics;
+
+  $('facts').innerHTML = [
+    [m.n_samples.toLocaleString('en-GB'), 'reference genomes'],
+    [m.n_markers, 'markers'],
+    [pct(m.ancestry_cv_accuracy), 'ancestry, cross-validated'],
+    ['0 bytes', 'sent over the network'],
+  ].map(([b, s]) => `<div class="fact"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+
+  $('m-anc').textContent =
+    `${pct(m.ancestry_cv_accuracy)} ± ${(m.ancestry_cv_std * 100).toFixed(1)} pt`;
+  const CAL_LABELS = { eye: 'eyes', hair: 'hair colour', skin: 'skin',
+                       tanning: 'sun', hairtexture: 'hair texture' };
+  $('m-cal').textContent = Object.keys(CAL_LABELS)
+    .filter((t) => m.calibration[t] != null)
+    .map((t) => `${CAL_LABELS[t]} ${m.calibration[t].toFixed(3)}`).join(' · ');
+  for (const id of ['m-samples', 'm-samples2', 'm-samples3']) {
+    $(id).textContent = m.n_samples.toLocaleString('en-GB');
+  }
+  $('m-markers2').textContent = m.n_markers;
+
+  $('chips').innerHTML = B.examples.map((ex, i) =>
+    `<button class="chip" type="button" data-i="${i}" aria-pressed="false">${esc(ex.place)}</button>`).join('');
+  $('chips').addEventListener('click', (e) => {
+    const b = e.target.closest('.chip');
+    if (b) loadExample(B.examples[+b.dataset.i], b);
+  });
+
+  $('pick').addEventListener('click', () => $('file').click());
+  $('file').addEventListener('change', (e) => {
+    if (e.target.files[0]) handleFile(e.target.files[0]);
+  });
+
+  const drop = $('drop');
+  for (const ev of ['dragenter', 'dragover']) {
+    drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('hot'); });
+  }
+  for (const ev of ['dragleave', 'drop']) {
+    drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('hot'); });
+  }
+  drop.addEventListener('drop', (e) => {
+    if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+  });
+
+  // the page opens on a real genome already analysed, not an empty shell
+  if (B.examples.length) loadExample(B.examples[0], document.querySelector('.chip'));
+}
+
+start();
+</script>
+</body>
+</html>

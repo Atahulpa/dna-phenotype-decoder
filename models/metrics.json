@@ -1,0 +1,1997 @@
+{
+  "ancestry": {
+    "super_pop": {
+      "cv_accuracy_mean": 0.9645,
+      "cv_accuracy_std": 0.01,
+      "n_classes": 5,
+      "folds": [
+        0.9561,
+        0.9501,
+        0.9741,
+        0.9661,
+        0.976
+      ],
+      "confusion": {
+        "labels": [
+          "AFR",
+          "AMR",
+          "EAS",
+          "EUR",
+          "SAS"
+        ],
+        "matrix": [
+          [
+            659,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            328,
+            0,
+            19,
+            0
+          ],
+          [
+            0,
+            0,
+            504,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            495,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            489
+          ]
+        ]
+      }
+    },
+    "pop": {
+      "cv_accuracy_mean": 0.3962,
+      "cv_accuracy_std": 0.0151,
+      "n_classes": 26,
+      "folds": [
+        0.4092,
+        0.3693,
+        0.4112,
+        0.3992,
+        0.392
+      ]
+    }
+  },
+  "eye": {
+    "mean_total_variation_distance": 0.0341,
+    "per_population": {
+      "GBR": {
+        "predicted": [
+          0.248,
+          0.152,
+          0.6
+        ],
+        "target": [
+          0.3,
+          0.22,
+          0.48
+        ],
+        "total_variation_distance": 0.12
+      },
+      "FIN": {
+        "predicted": [
+          0.138,
+          0.185,
+          0.677
+        ],
+        "target": [
+          0.1,
+          0.15,
+          0.75
+        ],
+        "total_variation_distance": 0.073
+      },
+      "CHS": {
+        "predicted": [
+          0.988,
+          0.012,
+          0.0
+        ],
+        "target": [
+          0.99,
+          0.008,
+          0.002
+        ],
+        "total_variation_distance": 0.004
+      },
+      "PUR": {
+        "predicted": [
+          0.812,
+          0.104,
+          0.084
+        ],
+        "target": [
+          0.82,
+          0.12,
+          0.06
+        ],
+        "total_variation_distance": 0.024
+      },
+      "CDX": {
+        "predicted": [
+          0.993,
+          0.007,
+          0.0
+        ],
+        "target": [
+          0.99,
+          0.008,
+          0.002
+        ],
+        "total_variation_distance": 0.003
+      },
+      "CLM": {
+        "predicted": [
+          0.822,
+          0.109,
+          0.069
+        ],
+        "target": [
+          0.82,
+          0.12,
+          0.06
+        ],
+        "total_variation_distance": 0.011
+      },
+      "IBS": {
+        "predicted": [
+          0.702,
+          0.176,
+          0.122
+        ],
+        "target": [
+          0.58,
+          0.2,
+          0.22
+        ],
+        "total_variation_distance": 0.122
+      },
+      "PEL": {
+        "predicted": [
+          0.962,
+          0.034,
+          0.003
+        ],
+        "target": [
+          0.82,
+          0.12,
+          0.06
+        ],
+        "total_variation_distance": 0.142
+      },
+      "PJL": {
+        "predicted": [
+          0.956,
+          0.035,
+          0.009
+        ],
+        "target": [
+          0.95,
+          0.04,
+          0.01
+        ],
+        "total_variation_distance": 0.006
+      },
+      "KHV": {
+        "predicted": [
+          0.988,
+          0.011,
+          0.0
+        ],
+        "target": [
+          0.99,
+          0.008,
+          0.002
+        ],
+        "total_variation_distance": 0.003
+      },
+      "ACB": {
+        "predicted": [
+          0.903,
+          0.09,
+          0.007
+        ],
+        "target": [
+          0.98,
+          0.015,
+          0.005
+        ],
+        "total_variation_distance": 0.077
+      },
+      "GWD": {
+        "predicted": [
+          0.971,
+          0.028,
+          0.001
+        ],
+        "target": [
+          0.98,
+          0.015,
+          0.005
+        ],
+        "total_variation_distance": 0.013
+      },
+      "ESN": {
+        "predicted": [
+          0.972,
+          0.027,
+          0.001
+        ],
+        "target": [
+          0.98,
+          0.015,
+          0.005
+        ],
+        "total_variation_distance": 0.012
+      },
+      "BEB": {
+        "predicted": [
+          0.948,
+          0.047,
+          0.004
+        ],
+        "target": [
+          0.95,
+          0.04,
+          0.01
+        ],
+        "total_variation_distance": 0.007
+      },
+      "MSL": {
+        "predicted": [
+          0.976,
+          0.023,
+          0.001
+        ],
+        "target": [
+          0.98,
+          0.015,
+          0.005
+        ],
+        "total_variation_distance": 0.008
+      },
+      "STU": {
+        "predicted": [
+          0.981,
+          0.018,
+          0.001
+        ],
+        "target": [
+          0.95,
+          0.04,
+          0.01
+        ],
+        "total_variation_distance": 0.031
+      },
+      "ITU": {
+        "predicted": [
+          0.984,
+          0.015,
+          0.001
+        ],
+        "target": [
+          0.95,
+          0.04,
+          0.01
+        ],
+        "total_variation_distance": 0.034
+      },
+      "CEU": {
+        "predicted": [
+          0.246,
+          0.2,
+          0.555
+        ],
+        "target": [
+          0.28,
+          0.22,
+          0.5
+        ],
+        "total_variation_distance": 0.055
+      },
+      "YRI": {
+        "predicted": [
+          0.972,
+          0.027,
+          0.001
+        ],
+        "target": [
+          0.98,
+          0.015,
+          0.005
+        ],
+        "total_variation_distance": 0.012
+      },
+      "CHB": {
+        "predicted": [
+          0.988,
+          0.012,
+          0.0
+        ],
+        "target": [
+          0.99,
+          0.008,
+          0.002
+        ],
+        "total_variation_distance": 0.004
+      },
+      "JPT": {
+        "predicted": [
+          0.987,
+          0.012,
+          0.0
+        ],
+        "target": [
+          0.99,
+          0.008,
+          0.002
+        ],
+        "total_variation_distance": 0.004
+      },
+      "LWK": {
+        "predicted": [
+          0.973,
+          0.026,
+          0.001
+        ],
+        "target": [
+          0.98,
+          0.015,
+          0.005
+        ],
+        "total_variation_distance": 0.011
+      },
+      "ASW": {
+        "predicted": [
+          0.867,
+          0.108,
+          0.026
+        ],
+        "target": [
+          0.98,
+          0.015,
+          0.005
+        ],
+        "total_variation_distance": 0.113
+      },
+      "MXL": {
+        "predicted": [
+          0.844,
+          0.083,
+          0.073
+        ],
+        "target": [
+          0.82,
+          0.12,
+          0.06
+        ],
+        "total_variation_distance": 0.037
+      },
+      "TSI": {
+        "predicted": [
+          0.615,
+          0.199,
+          0.186
+        ],
+        "target": [
+          0.62,
+          0.2,
+          0.18
+        ],
+        "total_variation_distance": 0.006
+      },
+      "GIH": {
+        "predicted": [
+          0.954,
+          0.043,
+          0.003
+        ],
+        "target": [
+          0.95,
+          0.04,
+          0.01
+        ],
+        "total_variation_distance": 0.007
+      }
+    }
+  },
+  "hair": {
+    "mean_total_variation_distance": 0.0241,
+    "per_population": {
+      "GBR": {
+        "predicted": [
+          0.189,
+          0.498,
+          0.313
+        ],
+        "target": [
+          0.234,
+          0.5,
+          0.266
+        ],
+        "total_variation_distance": 0.047
+      },
+      "FIN": {
+        "predicted": [
+          0.119,
+          0.491,
+          0.389
+        ],
+        "target": [
+          0.112,
+          0.429,
+          0.459
+        ],
+        "total_variation_distance": 0.07
+      },
+      "CHS": {
+        "predicted": [
+          0.981,
+          0.018,
+          0.001
+        ],
+        "target": [
+          0.985,
+          0.014,
+          0.001
+        ],
+        "total_variation_distance": 0.004
+      },
+      "PUR": {
+        "predicted": [
+          0.709,
+          0.25,
+          0.04
+        ],
+        "target": [
+          0.758,
+          0.222,
+          0.02
+        ],
+        "total_variation_distance": 0.048
+      },
+      "CDX": {
+        "predicted": [
+          0.982,
+          0.018,
+          0.001
+        ],
+        "target": [
+          0.985,
+          0.014,
+          0.001
+        ],
+        "total_variation_distance": 0.004
+      },
+      "CLM": {
+        "predicted": [
+          0.722,
+          0.242,
+          0.036
+        ],
+        "target": [
+          0.758,
+          0.222,
+          0.02
+        ],
+        "total_variation_distance": 0.036
+      },
+      "IBS": {
+        "predicted": [
+          0.573,
+          0.356,
+          0.071
+        ],
+        "target": [
+          0.49,
+          0.429,
+          0.082
+        ],
+        "total_variation_distance": 0.083
+      },
+      "PEL": {
+        "predicted": [
+          0.81,
+          0.18,
+          0.011
+        ],
+        "target": [
+          0.758,
+          0.222,
+          0.02
+        ],
+        "total_variation_distance": 0.052
+      },
+      "PJL": {
+        "predicted": [
+          0.904,
+          0.09,
+          0.006
+        ],
+        "target": [
+          0.918,
+          0.08,
+          0.002
+        ],
+        "total_variation_distance": 0.014
+      },
+      "KHV": {
+        "predicted": [
+          0.983,
+          0.017,
+          0.001
+        ],
+        "target": [
+          0.985,
+          0.014,
+          0.001
+        ],
+        "total_variation_distance": 0.003
+      },
+      "ACB": {
+        "predicted": [
+          0.965,
+          0.033,
+          0.001
+        ],
+        "target": [
+          0.98,
+          0.018,
+          0.002
+        ],
+        "total_variation_distance": 0.015
+      },
+      "GWD": {
+        "predicted": [
+          0.983,
+          0.016,
+          0.001
+        ],
+        "target": [
+          0.98,
+          0.018,
+          0.002
+        ],
+        "total_variation_distance": 0.003
+      },
+      "ESN": {
+        "predicted": [
+          0.987,
+          0.012,
+          0.0
+        ],
+        "target": [
+          0.98,
+          0.018,
+          0.002
+        ],
+        "total_variation_distance": 0.007
+      },
+      "BEB": {
+        "predicted": [
+          0.929,
+          0.068,
+          0.003
+        ],
+        "target": [
+          0.918,
+          0.08,
+          0.002
+        ],
+        "total_variation_distance": 0.012
+      },
+      "MSL": {
+        "predicted": [
+          0.984,
+          0.015,
+          0.001
+        ],
+        "target": [
+          0.98,
+          0.018,
+          0.002
+        ],
+        "total_variation_distance": 0.004
+      },
+      "STU": {
+        "predicted": [
+          0.941,
+          0.056,
+          0.003
+        ],
+        "target": [
+          0.918,
+          0.08,
+          0.002
+        ],
+        "total_variation_distance": 0.024
+      },
+      "ITU": {
+        "predicted": [
+          0.925,
+          0.071,
+          0.003
+        ],
+        "target": [
+          0.918,
+          0.08,
+          0.002
+        ],
+        "total_variation_distance": 0.009
+      },
+      "CEU": {
+        "predicted": [
+          0.221,
+          0.508,
+          0.272
+        ],
+        "target": [
+          0.188,
+          0.5,
+          0.312
+        ],
+        "total_variation_distance": 0.041
+      },
+      "YRI": {
+        "predicted": [
+          0.986,
+          0.013,
+          0.001
+        ],
+        "target": [
+          0.98,
+          0.018,
+          0.002
+        ],
+        "total_variation_distance": 0.006
+      },
+      "CHB": {
+        "predicted": [
+          0.985,
+          0.014,
+          0.001
+        ],
+        "target": [
+          0.985,
+          0.014,
+          0.001
+        ],
+        "total_variation_distance": 0.0
+      },
+      "JPT": {
+        "predicted": [
+          0.978,
+          0.021,
+          0.001
+        ],
+        "target": [
+          0.985,
+          0.014,
+          0.001
+        ],
+        "total_variation_distance": 0.007
+      },
+      "LWK": {
+        "predicted": [
+          0.982,
+          0.017,
+          0.001
+        ],
+        "target": [
+          0.98,
+          0.018,
+          0.002
+        ],
+        "total_variation_distance": 0.002
+      },
+      "ASW": {
+        "predicted": [
+          0.921,
+          0.066,
+          0.013
+        ],
+        "target": [
+          0.98,
+          0.018,
+          0.002
+        ],
+        "total_variation_distance": 0.059
+      },
+      "MXL": {
+        "predicted": [
+          0.748,
+          0.219,
+          0.034
+        ],
+        "target": [
+          0.758,
+          0.222,
+          0.02
+        ],
+        "total_variation_distance": 0.013
+      },
+      "TSI": {
+        "predicted": [
+          0.467,
+          0.429,
+          0.104
+        ],
+        "target": [
+          0.531,
+          0.408,
+          0.061
+        ],
+        "total_variation_distance": 0.064
+      },
+      "GIH": {
+        "predicted": [
+          0.921,
+          0.075,
+          0.004
+        ],
+        "target": [
+          0.918,
+          0.08,
+          0.002
+        ],
+        "total_variation_distance": 0.006
+      }
+    }
+  },
+  "skin": {
+    "mean_total_variation_distance": 0.0582,
+    "per_population": {
+      "GBR": {
+        "predicted": [
+          0.0,
+          0.006,
+          0.183,
+          0.526,
+          0.285
+        ],
+        "target": [
+          0.0,
+          0.01,
+          0.14,
+          0.55,
+          0.3
+        ],
+        "total_variation_distance": 0.043
+      },
+      "FIN": {
+        "predicted": [
+          0.0,
+          0.003,
+          0.112,
+          0.521,
+          0.364
+        ],
+        "target": [
+          0.0,
+          0.0,
+          0.08,
+          0.5,
+          0.42
+        ],
+        "total_variation_distance": 0.056
+      },
+      "CHS": {
+        "predicted": [
+          0.002,
+          0.037,
+          0.513,
+          0.396,
+          0.052
+        ],
+        "target": [
+          0.0,
+          0.03,
+          0.54,
+          0.38,
+          0.05
+        ],
+        "total_variation_distance": 0.027
+      },
+      "PUR": {
+        "predicted": [
+          0.027,
+          0.175,
+          0.524,
+          0.241,
+          0.033
+        ],
+        "target": [
+          0.01,
+          0.17,
+          0.6,
+          0.2,
+          0.02
+        ],
+        "total_variation_distance": 0.076
+      },
+      "CDX": {
+        "predicted": [
+          0.004,
+          0.06,
+          0.521,
+          0.367,
+          0.048
+        ],
+        "target": [
+          0.0,
+          0.03,
+          0.54,
+          0.38,
+          0.05
+        ],
+        "total_variation_distance": 0.033
+      },
+      "CLM": {
+        "predicted": [
+          0.02,
+          0.128,
+          0.512,
+          0.294,
+          0.046
+        ],
+        "target": [
+          0.01,
+          0.17,
+          0.6,
+          0.2,
+          0.02
+        ],
+        "total_variation_distance": 0.131
+      },
+      "IBS": {
+        "predicted": [
+          0.003,
+          0.048,
+          0.451,
+          0.425,
+          0.073
+        ],
+        "target": [
+          0.0,
+          0.03,
+          0.42,
+          0.45,
+          0.1
+        ],
+        "total_variation_distance": 0.052
+      },
+      "PEL": {
+        "predicted": [
+          0.014,
+          0.175,
+          0.631,
+          0.168,
+          0.013
+        ],
+        "target": [
+          0.01,
+          0.17,
+          0.6,
+          0.2,
+          0.02
+        ],
+        "total_variation_distance": 0.04
+      },
+      "PJL": {
+        "predicted": [
+          0.046,
+          0.366,
+          0.526,
+          0.059,
+          0.003
+        ],
+        "target": [
+          0.05,
+          0.42,
+          0.48,
+          0.05,
+          0.0
+        ],
+        "total_variation_distance": 0.059
+      },
+      "KHV": {
+        "predicted": [
+          0.002,
+          0.044,
+          0.525,
+          0.38,
+          0.049
+        ],
+        "target": [
+          0.0,
+          0.03,
+          0.54,
+          0.38,
+          0.05
+        ],
+        "total_variation_distance": 0.016
+      },
+      "ACB": {
+        "predicted": [
+          0.463,
+          0.391,
+          0.139,
+          0.006,
+          0.0
+        ],
+        "target": [
+          0.6,
+          0.32,
+          0.07,
+          0.01,
+          0.0
+        ],
+        "total_variation_distance": 0.14
+      },
+      "GWD": {
+        "predicted": [
+          0.656,
+          0.306,
+          0.037,
+          0.001,
+          0.0
+        ],
+        "target": [
+          0.6,
+          0.32,
+          0.07,
+          0.01,
+          0.0
+        ],
+        "total_variation_distance": 0.056
+      },
+      "ESN": {
+        "predicted": [
+          0.65,
+          0.293,
+          0.055,
+          0.002,
+          0.0
+        ],
+        "target": [
+          0.6,
+          0.32,
+          0.07,
+          0.01,
+          0.0
+        ],
+        "total_variation_distance": 0.05
+      },
+      "BEB": {
+        "predicted": [
+          0.05,
+          0.37,
+          0.529,
+          0.048,
+          0.003
+        ],
+        "target": [
+          0.05,
+          0.42,
+          0.48,
+          0.05,
+          0.0
+        ],
+        "total_variation_distance": 0.052
+      },
+      "MSL": {
+        "predicted": [
+          0.651,
+          0.296,
+          0.051,
+          0.001,
+          0.0
+        ],
+        "target": [
+          0.6,
+          0.32,
+          0.07,
+          0.01,
+          0.0
+        ],
+        "total_variation_distance": 0.051
+      },
+      "STU": {
+        "predicted": [
+          0.068,
+          0.453,
+          0.444,
+          0.033,
+          0.002
+        ],
+        "target": [
+          0.05,
+          0.42,
+          0.48,
+          0.05,
+          0.0
+        ],
+        "total_variation_distance": 0.053
+      },
+      "ITU": {
+        "predicted": [
+          0.053,
+          0.431,
+          0.483,
+          0.031,
+          0.002
+        ],
+        "target": [
+          0.05,
+          0.42,
+          0.48,
+          0.05,
+          0.0
+        ],
+        "total_variation_distance": 0.019
+      },
+      "CEU": {
+        "predicted": [
+          0.0,
+          0.007,
+          0.183,
+          0.529,
+          0.28
+        ],
+        "target": [
+          0.0,
+          0.01,
+          0.15,
+          0.56,
+          0.28
+        ],
+        "total_variation_distance": 0.033
+      },
+      "YRI": {
+        "predicted": [
+          0.662,
+          0.296,
+          0.041,
+          0.001,
+          0.0
+        ],
+        "target": [
+          0.6,
+          0.32,
+          0.07,
+          0.01,
+          0.0
+        ],
+        "total_variation_distance": 0.062
+      },
+      "CHB": {
+        "predicted": [
+          0.004,
+          0.055,
+          0.52,
+          0.371,
+          0.051
+        ],
+        "target": [
+          0.0,
+          0.03,
+          0.54,
+          0.38,
+          0.05
+        ],
+        "total_variation_distance": 0.029
+      },
+      "JPT": {
+        "predicted": [
+          0.002,
+          0.04,
+          0.517,
+          0.389,
+          0.051
+        ],
+        "target": [
+          0.0,
+          0.03,
+          0.54,
+          0.38,
+          0.05
+        ],
+        "total_variation_distance": 0.023
+      },
+      "LWK": {
+        "predicted": [
+          0.551,
+          0.377,
+          0.07,
+          0.002,
+          0.0
+        ],
+        "target": [
+          0.6,
+          0.32,
+          0.07,
+          0.01,
+          0.0
+        ],
+        "total_variation_distance": 0.058
+      },
+      "ASW": {
+        "predicted": [
+          0.389,
+          0.369,
+          0.209,
+          0.03,
+          0.002
+        ],
+        "target": [
+          0.6,
+          0.32,
+          0.07,
+          0.01,
+          0.0
+        ],
+        "total_variation_distance": 0.211
+      },
+      "MXL": {
+        "predicted": [
+          0.012,
+          0.146,
+          0.575,
+          0.23,
+          0.038
+        ],
+        "target": [
+          0.01,
+          0.17,
+          0.6,
+          0.2,
+          0.02
+        ],
+        "total_variation_distance": 0.049
+      },
+      "TSI": {
+        "predicted": [
+          0.002,
+          0.033,
+          0.399,
+          0.458,
+          0.108
+        ],
+        "target": [
+          0.0,
+          0.04,
+          0.46,
+          0.42,
+          0.08
+        ],
+        "total_variation_distance": 0.068
+      },
+      "GIH": {
+        "predicted": [
+          0.039,
+          0.345,
+          0.554,
+          0.058,
+          0.003
+        ],
+        "target": [
+          0.05,
+          0.42,
+          0.48,
+          0.05,
+          0.0
+        ],
+        "total_variation_distance": 0.086
+      }
+    }
+  },
+  "tanning": {
+    "mean_total_variation_distance": 0.0345,
+    "per_population": {
+      "GBR": {
+        "predicted": [
+          0.134,
+          0.297,
+          0.377,
+          0.192
+        ],
+        "target": [
+          0.14,
+          0.32,
+          0.37,
+          0.17
+        ],
+        "total_variation_distance": 0.029
+      },
+      "FIN": {
+        "predicted": [
+          0.129,
+          0.327,
+          0.394,
+          0.149
+        ],
+        "target": [
+          0.2,
+          0.35,
+          0.33,
+          0.12
+        ],
+        "total_variation_distance": 0.094
+      },
+      "CHS": {
+        "predicted": [
+          0.015,
+          0.08,
+          0.328,
+          0.578
+        ],
+        "target": [
+          0.01,
+          0.08,
+          0.35,
+          0.56
+        ],
+        "total_variation_distance": 0.022
+      },
+      "PUR": {
+        "predicted": [
+          0.02,
+          0.092,
+          0.317,
+          0.571
+        ],
+        "target": [
+          0.01,
+          0.07,
+          0.3,
+          0.62
+        ],
+        "total_variation_distance": 0.049
+      },
+      "CDX": {
+        "predicted": [
+          0.013,
+          0.073,
+          0.305,
+          0.609
+        ],
+        "target": [
+          0.01,
+          0.08,
+          0.35,
+          0.56
+        ],
+        "total_variation_distance": 0.052
+      },
+      "CLM": {
+        "predicted": [
+          0.022,
+          0.099,
+          0.334,
+          0.545
+        ],
+        "target": [
+          0.01,
+          0.07,
+          0.3,
+          0.62
+        ],
+        "total_variation_distance": 0.075
+      },
+      "IBS": {
+        "predicted": [
+          0.034,
+          0.153,
+          0.395,
+          0.417
+        ],
+        "target": [
+          0.04,
+          0.15,
+          0.4,
+          0.41
+        ],
+        "total_variation_distance": 0.01
+      },
+      "PEL": {
+        "predicted": [
+          0.008,
+          0.048,
+          0.256,
+          0.688
+        ],
+        "target": [
+          0.01,
+          0.07,
+          0.3,
+          0.62
+        ],
+        "total_variation_distance": 0.068
+      },
+      "PJL": {
+        "predicted": [
+          0.005,
+          0.031,
+          0.184,
+          0.78
+        ],
+        "target": [
+          0.003,
+          0.02,
+          0.15,
+          0.827
+        ],
+        "total_variation_distance": 0.047
+      },
+      "KHV": {
+        "predicted": [
+          0.013,
+          0.073,
+          0.315,
+          0.599
+        ],
+        "target": [
+          0.01,
+          0.08,
+          0.35,
+          0.56
+        ],
+        "total_variation_distance": 0.042
+      },
+      "ACB": {
+        "predicted": [
+          0.001,
+          0.006,
+          0.052,
+          0.941
+        ],
+        "target": [
+          0.002,
+          0.008,
+          0.04,
+          0.95
+        ],
+        "total_variation_distance": 0.012
+      },
+      "GWD": {
+        "predicted": [
+          0.001,
+          0.004,
+          0.032,
+          0.963
+        ],
+        "target": [
+          0.002,
+          0.008,
+          0.04,
+          0.95
+        ],
+        "total_variation_distance": 0.013
+      },
+      "ESN": {
+        "predicted": [
+          0.0,
+          0.003,
+          0.027,
+          0.97
+        ],
+        "target": [
+          0.002,
+          0.008,
+          0.04,
+          0.95
+        ],
+        "total_variation_distance": 0.02
+      },
+      "BEB": {
+        "predicted": [
+          0.004,
+          0.026,
+          0.167,
+          0.803
+        ],
+        "target": [
+          0.003,
+          0.02,
+          0.15,
+          0.827
+        ],
+        "total_variation_distance": 0.024
+      },
+      "MSL": {
+        "predicted": [
+          0.0,
+          0.003,
+          0.028,
+          0.968
+        ],
+        "target": [
+          0.002,
+          0.008,
+          0.04,
+          0.95
+        ],
+        "total_variation_distance": 0.018
+      },
+      "STU": {
+        "predicted": [
+          0.003,
+          0.021,
+          0.149,
+          0.827
+        ],
+        "target": [
+          0.003,
+          0.02,
+          0.15,
+          0.827
+        ],
+        "total_variation_distance": 0.001
+      },
+      "ITU": {
+        "predicted": [
+          0.004,
+          0.023,
+          0.159,
+          0.815
+        ],
+        "target": [
+          0.003,
+          0.02,
+          0.15,
+          0.827
+        ],
+        "total_variation_distance": 0.012
+      },
+      "CEU": {
+        "predicted": [
+          0.138,
+          0.289,
+          0.371,
+          0.202
+        ],
+        "target": [
+          0.12,
+          0.3,
+          0.38,
+          0.2
+        ],
+        "total_variation_distance": 0.021
+      },
+      "YRI": {
+        "predicted": [
+          0.0,
+          0.003,
+          0.025,
+          0.972
+        ],
+        "target": [
+          0.002,
+          0.008,
+          0.04,
+          0.95
+        ],
+        "total_variation_distance": 0.022
+      },
+      "CHB": {
+        "predicted": [
+          0.016,
+          0.079,
+          0.316,
+          0.589
+        ],
+        "target": [
+          0.01,
+          0.08,
+          0.35,
+          0.56
+        ],
+        "total_variation_distance": 0.035
+      },
+      "JPT": {
+        "predicted": [
+          0.015,
+          0.081,
+          0.334,
+          0.57
+        ],
+        "target": [
+          0.01,
+          0.08,
+          0.35,
+          0.56
+        ],
+        "total_variation_distance": 0.016
+      },
+      "LWK": {
+        "predicted": [
+          0.001,
+          0.003,
+          0.031,
+          0.965
+        ],
+        "target": [
+          0.002,
+          0.008,
+          0.04,
+          0.95
+        ],
+        "total_variation_distance": 0.015
+      },
+      "ASW": {
+        "predicted": [
+          0.004,
+          0.02,
+          0.103,
+          0.873
+        ],
+        "target": [
+          0.002,
+          0.008,
+          0.04,
+          0.95
+        ],
+        "total_variation_distance": 0.077
+      },
+      "MXL": {
+        "predicted": [
+          0.015,
+          0.075,
+          0.297,
+          0.613
+        ],
+        "target": [
+          0.01,
+          0.07,
+          0.3,
+          0.62
+        ],
+        "total_variation_distance": 0.01
+      },
+      "TSI": {
+        "predicted": [
+          0.04,
+          0.167,
+          0.407,
+          0.386
+        ],
+        "target": [
+          0.03,
+          0.13,
+          0.38,
+          0.46
+        ],
+        "total_variation_distance": 0.074
+      },
+      "GIH": {
+        "predicted": [
+          0.005,
+          0.032,
+          0.189,
+          0.774
+        ],
+        "target": [
+          0.003,
+          0.02,
+          0.15,
+          0.827
+        ],
+        "total_variation_distance": 0.053
+      }
+    }
+  },
+  "hairtexture": {
+    "mean_total_variation_distance": 0.0746,
+    "per_population": {
+      "GBR": {
+        "predicted": [
+          0.021,
+          0.168,
+          0.393,
+          0.418
+        ],
+        "target": [
+          0.005,
+          0.14,
+          0.4,
+          0.455
+        ],
+        "total_variation_distance": 0.044
+      },
+      "FIN": {
+        "predicted": [
+          0.019,
+          0.143,
+          0.311,
+          0.527
+        ],
+        "target": [
+          0.002,
+          0.1,
+          0.35,
+          0.548
+        ],
+        "total_variation_distance": 0.061
+      },
+      "CHS": {
+        "predicted": [
+          0.003,
+          0.019,
+          0.09,
+          0.888
+        ],
+        "target": [
+          0.002,
+          0.018,
+          0.08,
+          0.9
+        ],
+        "total_variation_distance": 0.012
+      },
+      "PUR": {
+        "predicted": [
+          0.097,
+          0.237,
+          0.304,
+          0.362
+        ],
+        "target": [
+          0.05,
+          0.2,
+          0.35,
+          0.4
+        ],
+        "total_variation_distance": 0.084
+      },
+      "CDX": {
+        "predicted": [
+          0.003,
+          0.02,
+          0.1,
+          0.877
+        ],
+        "target": [
+          0.002,
+          0.018,
+          0.08,
+          0.9
+        ],
+        "total_variation_distance": 0.023
+      },
+      "CLM": {
+        "predicted": [
+          0.046,
+          0.187,
+          0.32,
+          0.447
+        ],
+        "target": [
+          0.05,
+          0.2,
+          0.35,
+          0.4
+        ],
+        "total_variation_distance": 0.047
+      },
+      "IBS": {
+        "predicted": [
+          0.024,
+          0.168,
+          0.333,
+          0.474
+        ],
+        "target": [
+          0.01,
+          0.22,
+          0.42,
+          0.35
+        ],
+        "total_variation_distance": 0.138
+      },
+      "PEL": {
+        "predicted": [
+          0.012,
+          0.052,
+          0.174,
+          0.761
+        ],
+        "target": [
+          0.05,
+          0.2,
+          0.35,
+          0.4
+        ],
+        "total_variation_distance": 0.361
+      },
+      "PJL": {
+        "predicted": [
+          0.042,
+          0.224,
+          0.429,
+          0.305
+        ],
+        "target": [
+          0.02,
+          0.25,
+          0.4,
+          0.33
+        ],
+        "total_variation_distance": 0.051
+      },
+      "KHV": {
+        "predicted": [
+          0.006,
+          0.035,
+          0.137,
+          0.822
+        ],
+        "target": [
+          0.002,
+          0.018,
+          0.08,
+          0.9
+        ],
+        "total_variation_distance": 0.078
+      },
+      "ACB": {
+        "predicted": [
+          0.796,
+          0.169,
+          0.032,
+          0.003
+        ],
+        "target": [
+          0.88,
+          0.09,
+          0.02,
+          0.01
+        ],
+        "total_variation_distance": 0.091
+      },
+      "GWD": {
+        "predicted": [
+          0.856,
+          0.125,
+          0.018,
+          0.002
+        ],
+        "target": [
+          0.88,
+          0.09,
+          0.02,
+          0.01
+        ],
+        "total_variation_distance": 0.035
+      },
+      "ESN": {
+        "predicted": [
+          0.909,
+          0.083,
+          0.007,
+          0.001
+        ],
+        "target": [
+          0.88,
+          0.09,
+          0.02,
+          0.01
+        ],
+        "total_variation_distance": 0.029
+      },
+      "BEB": {
+        "predicted": [
+          0.047,
+          0.241,
+          0.402,
+          0.311
+        ],
+        "target": [
+          0.02,
+          0.25,
+          0.4,
+          0.33
+        ],
+        "total_variation_distance": 0.028
+      },
+      "MSL": {
+        "predicted": [
+          0.879,
+          0.109,
+          0.012,
+          0.001
+        ],
+        "target": [
+          0.88,
+          0.09,
+          0.02,
+          0.01
+        ],
+        "total_variation_distance": 0.019
+      },
+      "STU": {
+        "predicted": [
+          0.057,
+          0.29,
+          0.443,
+          0.21
+        ],
+        "target": [
+          0.02,
+          0.25,
+          0.4,
+          0.33
+        ],
+        "total_variation_distance": 0.12
+      },
+      "ITU": {
+        "predicted": [
+          0.036,
+          0.223,
+          0.447,
+          0.294
+        ],
+        "target": [
+          0.02,
+          0.25,
+          0.4,
+          0.33
+        ],
+        "total_variation_distance": 0.063
+      },
+      "CEU": {
+        "predicted": [
+          0.022,
+          0.167,
+          0.359,
+          0.452
+        ],
+        "target": [
+          0.005,
+          0.13,
+          0.39,
+          0.475
+        ],
+        "total_variation_distance": 0.054
+      },
+      "YRI": {
+        "predicted": [
+          0.9,
+          0.091,
+          0.009,
+          0.001
+        ],
+        "target": [
+          0.88,
+          0.09,
+          0.02,
+          0.01
+        ],
+        "total_variation_distance": 0.021
+      },
+      "CHB": {
+        "predicted": [
+          0.001,
+          0.01,
+          0.078,
+          0.912
+        ],
+        "target": [
+          0.002,
+          0.018,
+          0.08,
+          0.9
+        ],
+        "total_variation_distance": 0.012
+      },
+      "JPT": {
+        "predicted": [
+          0.01,
+          0.045,
+          0.148,
+          0.796
+        ],
+        "target": [
+          0.002,
+          0.018,
+          0.08,
+          0.9
+        ],
+        "total_variation_distance": 0.104
+      },
+      "LWK": {
+        "predicted": [
+          0.872,
+          0.116,
+          0.012,
+          0.001
+        ],
+        "target": [
+          0.88,
+          0.09,
+          0.02,
+          0.01
+        ],
+        "total_variation_distance": 0.026
+      },
+      "ASW": {
+        "predicted": [
+          0.656,
+          0.239,
+          0.069,
+          0.035
+        ],
+        "target": [
+          0.88,
+          0.09,
+          0.02,
+          0.01
+        ],
+        "total_variation_distance": 0.224
+      },
+      "MXL": {
+        "predicted": [
+          0.033,
+          0.121,
+          0.24,
+          0.606
+        ],
+        "target": [
+          0.05,
+          0.2,
+          0.35,
+          0.4
+        ],
+        "total_variation_distance": 0.206
+      },
+      "TSI": {
+        "predicted": [
+          0.03,
+          0.199,
+          0.371,
+          0.4
+        ],
+        "target": [
+          0.01,
+          0.24,
+          0.42,
+          0.33
+        ],
+        "total_variation_distance": 0.09
+      },
+      "GIH": {
+        "predicted": [
+          0.027,
+          0.198,
+          0.444,
+          0.33
+        ],
+        "target": [
+          0.02,
+          0.25,
+          0.4,
+          0.33
+        ],
+        "total_variation_distance": 0.052
+      }
+    }
+  }
+}
