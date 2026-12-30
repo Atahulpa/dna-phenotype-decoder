@@ -175,6 +175,12 @@ def check_strand(variants: dict) -> tuple[int, int]:
 def check_roundtrip(g: pd.DataFrame, s: pd.DataFrame, variants: dict) -> tuple[int, int]:
     hdr(3, "Round-trip: matrix -> 23andMe file -> dosages")
     cache = load_cache()
+    if not cache:
+        print(f"  {KO} data/cache/ is empty — run `python -m decoder.fetch` "
+              f"first.\n       This check writes real genotypes out to a "
+              f"23andMe file and reads them\n       back, so it needs the "
+              f"Ensembl payloads, not just the dosage matrix.")
+        return 0, 1
     tmp = Path(tempfile.mkdtemp())
     passed = total = 0
     try:
@@ -215,6 +221,10 @@ def check_strand_robustness(g: pd.DataFrame, s: pd.DataFrame,
           "alleles\n   belong to the same set. Only population frequency "
           "settles them,\n   which is what check 2 does.)")
     cache = load_cache()
+    if not cache:
+        print(f"  {KO} data/cache/ is empty — run `python -m decoder.fetch` "
+              f"first.")
+        return 0, 1
     tmp = Path(tempfile.mkdtemp())
     passed = total = 0
     try:
@@ -236,11 +246,20 @@ def check_strand_robustness(g: pd.DataFrame, s: pd.DataFrame,
             (pa, _), (pb, nflip) = out
             same = len(pa) == len(pb) and all(
                 np.allclose(x, y, atol=1e-12) for x, y in zip(pa, pb))
+            # A check that passes without doing any work is not a check:
+            # with an empty cache the written files hold no SNPs, nothing is
+            # flipped, and comparing two empty prediction sets would "pass".
+            # Require that strands were actually flipped and traits predicted.
+            did_work = nflip > 0 and len(pa) > 0
+            ok = same and did_work
             total += 1
-            passed += same
-            print(f"  {OK if same else KO} {sample} ({row['pop']}) : "
-                  f"{nflip} flipped strands all recovered, predictions "
-                  f"{'identical' if same else 'DIFFERENT'}")
+            passed += ok
+            detail = (f"{nflip} flipped strands all recovered, predictions "
+                      f"{'identical' if same else 'DIFFERENT'}")
+            if not did_work:
+                detail = (f"VACUOUS — {nflip} strands flipped, {len(pa)} traits "
+                          f"predicted. Nothing was actually tested.")
+            print(f"  {OK if ok else KO} {sample} ({row['pop']}) : {detail}")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     return passed, total

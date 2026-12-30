@@ -246,6 +246,26 @@ Check 7 runs `web/decoder.js` under Node against the Python implementation and
 requires the probabilities to agree to 1e-9, so the browser cannot quietly
 drift from the reference engine.
 
+### A check that passed without checking anything
+
+Cloning this repo fresh exposed a bug in the suite itself. Checks 3 and 4 need
+`data/cache/`, the raw Ensembl payloads, because they write real genotypes out
+to a 23andMe file and read them back. The cache was initially gitignored.
+
+Check 3 failed, correctly. **Check 4 passed** — reporting "0 flipped strands
+all recovered, predictions identical". With no cache the written files held no
+SNPs at all, so nothing was flipped and two empty prediction sets compared
+equal. A green tick for doing no work.
+
+Both are fixed: the checks now refuse to run on an empty cache, and check 4
+additionally asserts that strands were actually flipped and traits actually
+predicted before it is allowed to pass. The cache is committed so a fresh
+clone runs the whole suite offline.
+
+The general lesson is worth more than the bug: **a test that can pass while
+doing nothing is not a test.** Assert that the work happened, not just that
+the outputs match.
+
 ---
 
 ## Limits

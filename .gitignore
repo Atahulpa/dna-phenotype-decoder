@@ -1,8 +1,7 @@
-# Ensembl REST response cache — 4 MB of raw API payloads.
-# Not committed: `python -m decoder.fetch` rebuilds it, and the derived
-# matrices (data/genotypes.csv, variants.json, frequencies.json) ARE
-# committed so the project runs offline without re-downloading.
-data/cache/
+# data/cache/ (4 MB of Ensembl REST payloads) IS committed on purpose:
+# decoder.validate writes real genotypes out to 23andMe-format files and
+# reads them back, which needs the raw alleles, not just the dosage matrix.
+# Without it a fresh clone cannot run the full suite offline.
 
 # Python
 .venv/
