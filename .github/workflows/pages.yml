@@ -1,0 +1,63 @@
+# Publishes web/ to GitHub Pages.
+#
+# web/ is neither the repository root nor docs/, the two folders Pages can
+# serve on its own, so the site is uploaded as an artifact instead. This also
+# keeps the Python package out of the deployment: only the browser app ships.
+name: Deploy web/ to Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; let a running one finish rather than cancel it.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    # The browser engine must still agree with the Python reference before the
+    # site goes out: a drift here would be invisible to visitors.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Check the JavaScript engine parses
+        run: node --check web/decoder.js
+      - name: Check the model bundle carries a usable panel
+        # Names the real keys and the expected counts. A check that only
+        # parses the JSON would pass on an empty bundle.
+        run: |
+          node -e "
+          const m = require('./web/model.json');
+          const need = ['model','variants','ruleTraits','traitLabels','markerNotes','metrics','examples'];
+          const missing = need.filter(k => !m[k]);
+          if (missing.length) throw new Error('model.json is missing ' + missing.join(', '));
+          const n = Object.keys(m.variants).length;
+          if (n < 85) throw new Error('expected at least 85 markers, found ' + n);
+          if (!m.examples.length) throw new Error('model.json carries no example genome');
+          console.log(n + ' markers, ' + m.examples.length + ' example genomes');
+          "
+
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+      - id: deployment
+        uses: actions/deploy-pages@v4

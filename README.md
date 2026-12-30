@@ -8,6 +8,11 @@ Everything is calibrated against the **2504 real public genomes** of the
 1000 Genomes Project. The web app runs entirely in the browser — the DNA file
 is never uploaded.
 
+**[Try it in your browser](https://atahulpa.github.io/dna-phenotype-decoder/)** —
+seven real genomes from the 1000 Genomes Project are built in, so you can see a
+full result without supplying a file of your own. Read the caveat below before
+you read anything into the numbers.
+
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m decoder.fetch        # download the real genotypes
@@ -16,7 +21,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m decoder.predict my_dna.txt
 ```
 
-To open the web app locally:
+To run the web app locally instead:
 
 ```bash
 python3 -m http.server 8000 --directory web
